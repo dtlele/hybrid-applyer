@@ -1,0 +1,85 @@
+name: Auto-Branch
+
+# This workflow is invoked by `scripts/auto_branch.sh commit` or `auto_branch.ps1`
+# It creates (or updates) a branch named like `auto/YYYY-MM-DD-HHMM-slug`
+# and opens a PR against main. Lets the user review every "session" of changes
+# before they land in main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Short slug describing the change (kebab-case)"
+        required: true
+        type: string
+      description:
+        description: "Description of the change"
+        required: false
+        type: string
+        default: ""
+      base_branch:
+        description: "Base branch to PR against"
+        required: false
+        type: string
+        default: "main"
+  push:
+    branches:
+      - 'auto/**'
+
+jobs:
+  open-pr:
+    name: Open auto PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute branch name
+        id: name
+        run: |
+          TS=$(date -u +%Y-%m-%d-%H%M)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SLUG="${{ inputs.slug }}"
+          else
+            SLUG="${GITHUB_REF#refs/heads/auto/}"
+          fi
+          BRANCH="auto/${TS}-${SLUG}"
+          echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
+
+      - name: Create branch + open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "hybrid-applyer-bot"
+          git config user.email "bot@hybrid-applyer.local"
+          BRANCH="${{ steps.name.outputs.branch }}"
+          git checkout -B "$BRANCH"
+          git push -f origin "$BRANCH"
+
+          # Build PR body
+          BODY="## 🤖 Auto-branch session
+
+          **Branch**: \`$BRANCH\`
+          **Triggered by**: ${{ github.event_name }}
+          **Timestamp**: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+          ${{ inputs.description }}
+
+          ---
+          This PR was created automatically by the **auto-branch** workflow.
+          Review, request changes, or merge.
+          "
+
+          gh pr create \
+            --base "${{ inputs.base_branch }}" \
+            --head "$BRANCH" \
+            --title "auto: ${{ inputs.slug }}" \
+            --body "$BODY" \
+            --label "auto-branch" \
+            --label "needs-review" \
+            || echo "PR already exists or could not be created"

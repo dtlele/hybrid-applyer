@@ -1,0 +1,54 @@
+name: PR Checks
+
+# Runs on every pull request. Posts results back to the PR as a comment.
+# Use this to add custom checks beyond the CI workflow.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  conventional-commits:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate commit messages
+        uses: wagoid/commitlint-github-action@v5
+        with:
+          configFile: .commitlintrc.json
+      - name: Summarise
+        if: always()
+        run: |
+          echo "## 🤖 PR Check Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- Conventional Commits: enforced" >> $GITHUB_STEP_SUMMARY
+          echo "- Branch name: \`${{ github.head_ref }}\`" >> $GITHUB_STEP_SUMMARY
+
+  notify-telegram:
+    name: Notify Telegram
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login != 'hybrid-applyer-bot'
+    steps:
+      - name: Send Telegram notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram not configured — skipping notification"
+            exit 0
+          fi
+          TITLE="${{ github.event.pull_request.title }}"
+          URL="${{ github.event.pull_request.html_url }}"
+          AUTHOR="${{ github.event.pull_request.user.login }}"
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d parse_mode=HTML \
+            -d text="🔀 <b>New PR</b>%0A%0A<b>${TITLE}</b>%0Aby ${AUTHOR}%0A<a href='${URL}'>open in GitHub</a>"

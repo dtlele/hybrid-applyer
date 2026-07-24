@@ -1,0 +1,18 @@
+# CODEOWNERS — who must review which files.
+# All PRs touching the lines below need a review from the listed owners.
+
+# Global owner
+*                           @dtlele
+
+# LLM & cost — review carefully
+/src/llm/                   @dtlele
+/src/core/config.py         @dtlele
+
+# Security — secret handling, profile
+/.env.example               @dtlele
+/src/profile/               @dtlele
+
+# CI / release
+/.github/                   @dtlele
+/pyproject.toml             @dtlele
+/Makefile                   @dtlele

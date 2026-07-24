@@ -1,0 +1,31 @@
+services:
+  hybrid-applyer:
+    build: .
+    image: hybrid-applyer:2.0.0
+    container_name: hybrid-applyer
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MODE=${MODE:-hybrid}
+    # Run as the same user as the host (avoid permission issues with the volume)
+    user: "${UID:-1000}:${GID:-1000}"
+    # TTY for interactive use; remove for headless
+    tty: true
+    stdin_open: true
+
+  # Optional: SQLite web UI for inspecting the knowledge base
+  sqlite-web:
+    image: ghcr.io/coleifer/sqlite-web:latest
+    container_name: hybrid-applyer-sqlite-web
+    profiles: ["ui"]
+    volumes:
+      - ./data:/data
+    ports:
+      - "8080:8080"
+    command: ["sqlite_web", "/data/knowledge.sqlite", "/data/applications.sqlite"]

@@ -1,0 +1,37 @@
+# Fill a single form field
+# Variables: {field_label}, {field_type}, {field_options}, {user_profile}, {job}
+
+name: "fill_field"
+version: "2.0.0"
+json_mode: true
+max_tokens: 300
+
+template: |
+  Fill this form field based on the user profile and the job context.
+
+  FIELD:
+  - Label: {field_label}
+  - Type: {field_type}
+  - Options: {field_options}
+
+  USER PROFILE:
+  {user_profile}
+
+  JOB:
+  - Title: {job.title}
+  - Company: {job.company}
+  - Description (truncated): {job.description_short}
+
+  Respond ONLY in JSON (no markdown):
+  {{
+    "value": "the value to fill in",
+    "confidence": "high|medium|low",
+    "notes": "one short sentence explaining the choice"
+  }}
+
+  Tips:
+  - For dropdowns, pick the closest option from `Options`.
+  - For "Yes/No" questions about work authorization, return "Yes" if the
+    user is a citizen of the country where the job is located.
+  - For "Years of experience", return the user's number of years as a string.
+  - For "Notice period", return the user's notice period in weeks (e.g. "0", "4", "8").

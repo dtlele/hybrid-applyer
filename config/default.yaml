@@ -1,0 +1,58 @@
+# Default config — values that don't need to be secrets
+# Override anything here in your local .env file
+
+app:
+  name: "Hybrid Applyer"
+  version: "2.0.0"
+  mode: "hybrid"  # hybrid | headful | headless | dry
+
+search:
+  default_keywords: "QA Automation Python"
+  default_location: "Italia"
+  max_jobs_per_session: 20
+  enabled_sources: ["linkedin", "internal"]
+  linkedin_remote_filter: ["Remote", "Full Remote"]
+  skip_levels_above: "Senior"
+
+llm:
+  cascade:
+    - tier: 1
+      name: "haiku"
+      model: "google/gemini-3-flash"
+      when: "first-pass decision + field analysis"
+    - tier: 2
+      name: "smart"
+      model: "deepseek/deepseek-v3.2"
+      when: "complex multi-step reasoning"
+    - tier: 3
+      name: "pro"
+      model: "google/gemini-3.1-pro-preview"
+      when: "open-ended text generation"
+    - tier: 4
+      name: "vision"
+      model: "anthropic/claude-sonnet-4.6"
+      when: "image fallback only"
+
+knowledge:
+  db_path: "./data/knowledge.sqlite"
+  auto_accept_threshold: 2
+  pattern_ttl_days: 30  # 0 = never expire
+
+output:
+  excel: "./data/jobs_results.xlsx"
+  tracker: "./data/applications.sqlite"
+
+telegram:
+  parse_mode: "html"
+  request_timeout_seconds: 10
+  ask_timeout_seconds: 600
+  inline_button_max_per_row: 3
+
+anti_detection:
+  min_delay_sec: 2.0
+  max_delay_sec: 6.0
+  daily_quota: 40
+  max_per_source_per_day: 15
+  typing_wpm: 220
+  scroll_min_step_px: 50
+  scroll_max_step_px: 200

@@ -1,0 +1,28 @@
+# Answer an open-ended question
+# Variables: {question}, {user_profile}, {job}
+
+name: "answer"
+version: "2.0.0"
+json_mode: false
+max_tokens: 600
+
+template: |
+  Write a 2-4 sentence answer to this question, tailored to the job.
+
+  QUESTION: {question}
+
+  USER PROFILE:
+  {user_profile}
+
+  JOB:
+  - Title: {job.title}
+  - Company: {job.company}
+  - Description (truncated): {job.description_short}
+
+  Guidelines:
+  - Be specific, not generic. Reference a concrete skill or project from the profile.
+  - Be honest — don't invent experience the user doesn't have.
+  - Be concise — recruiters read 50+ of these per day.
+  - Use first-person voice ("I..."), no "the candidate..." formalities.
+  - Match the language of the question (English question → English answer).
+  - Don't start with "I am writing to apply..." — start with substance.

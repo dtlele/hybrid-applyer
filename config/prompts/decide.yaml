@@ -1,0 +1,37 @@
+# Decide whether to apply for a job
+# Variables filled at runtime: {user_profile}, {job}
+
+name: "decide"
+version: "2.0.0"
+json_mode: true
+max_tokens: 600
+
+template: |
+  You are an AI job-application assistant. Decide whether the user
+  should apply for this job, based on the user's profile and the
+  job description.
+
+  USER PROFILE:
+  {user_profile}
+
+  JOB:
+  - Title: {job.title}
+  - Company: {job.company}
+  - Location: {job.location}
+  - Type: {job.application_type}
+  - Description: {job.description}
+
+  Respond ONLY in JSON (no markdown, no preamble):
+  {{
+    "should_apply": true|false,
+    "score": 1-10,
+    "reason": "one sentence in Italian, max 80 chars",
+    "red_flags": ["flag1", "flag2"] or [],
+    "match_skills": ["skill1", "skill2"]
+  }}
+
+  Rules:
+  - Reject if the job is for a seniority clearly above the user.
+  - Reject if the location is hybrid/on-site (unless user allows it).
+  - Reject if the job description has 0 overlap with the user's skills.
+  - Otherwise apply.
