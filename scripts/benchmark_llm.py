@@ -3,6 +3,11 @@
 
 Run: `python scripts/benchmark_llm.py --rounds 3`
 Outputs: cost, latency, success rate per tier.
+
+Updated 2026-07-24: added vision benchmark using a tiny PNG (a 1x1
+white pixel) so we can compare MiniMax M3 vs Gemini 3.5 Flash on a
+real image-input call. The vision call costs the model an image
+token premium, so it's typically 100-300 tokens.
 """
 
 from __future__ import annotations
@@ -45,10 +50,26 @@ PROMPTS = [
     ),
 ]
 
+# Tiny 1x1 white PNG (89 bytes) for the vision benchmark. The model still
+# gets billed for image tokens, so this is the cheapest possible vision call.
+TINY_PNG_B64 = (
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9ZptE2oAAAAASUVORK5CYII="
+)
+
+VISION_PROMPT = (
+    "Describe what is in this image in one sentence. "
+    "If the image is blank or near-blank, say so explicitly."
+)
+
 
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument(
+        "--include-vision",
+        action="store_true",
+        help="Also run a vision benchmark (costs ~$0.005 per round)",
+    )
     args = parser.parse_args()
 
     cascade = LLMCascade(kb=KnowledgeBase())
@@ -76,6 +97,27 @@ async def main() -> None:
             status = "✅" if ok else "❌"
             print(
                 f"  {status} {label:25s} tier={r.tier.value:8s} "
+                f"{r.latency_ms:5d}ms ${r.cost_usd:.5f}"
+            )
+
+        if args.include_vision:
+            print("  --- vision (image input) ---")
+            r = await cascade.query(
+                VISION_PROMPT,
+                json_mode=False,
+                image_b64=TINY_PNG_B64,
+                max_tier=Tier.VISION,
+            )
+            results[r.tier.value].append(
+                {
+                    "label": "vision_tiny",
+                    "ok": bool(r.text and len(r.text) > 5),
+                    "latency_ms": r.latency_ms,
+                    "cost_usd": r.cost_usd,
+                }
+            )
+            print(
+                f"  {'✅' if r.text else '❌'} {'vision_tiny':25s} tier={r.tier.value:8s} "
                 f"{r.latency_ms:5d}ms ${r.cost_usd:.5f}"
             )
 

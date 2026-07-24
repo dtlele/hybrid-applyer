@@ -67,14 +67,19 @@
 
 | Feature | Status | Notes |
 |---|---|---|
-| 4-tier cascade | 🟢 | KB → Flash → DeepSeek → Pro → Vision |
+| 4-tier cascade | 🟢 | KB → Flash → DeepSeek → Pro → **MiniMax M3** (vision) |
 | Knowledge base | 🟢 | SQLite + fuzzy match |
 | Cost tracking per call | 🟢 | In CascadeStats |
 | OpenRouter as single key | 🟢 | Recommended |
 | Direct provider keys (Groq/Gemini) | 🟡 | Optional, falls back to OpenRouter |
+| Vision tier 4: **MiniMax M3** | 🟢 | $0.60/$2.40, 1M ctx, native multimodal |
+| Vision tier 4b: Gemini 3.5 Flash | 🟢 | $1.50/$9.00, #1 Roboflow Vision Evals |
+| Vision tier 5: GLM-5V-Turbo | 🟡 | Open-weights self-hosted, 200K ctx only |
 | LLM benchmark script | 🟢 | `scripts/benchmark_llm.py` |
 | Embedding-based KB | 🔴 | Future work (semantic search) |
 | Multi-model ensemble | 🔴 | Future work (vote between 2 models) |
+| Vision call cap per session | 🟢 | Max 5 vision calls to bound cost |
+| `_try_anthropic_vision_legacy` | 🟢 | Kept for users who want to bypass OpenRouter |
 
 ## Output & analytics
 

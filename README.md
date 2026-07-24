@@ -125,7 +125,8 @@ The cascade picks the **cheapest** model that can handle each request, with a kn
 | 1 | Gemini 3 Flash | $0.10 / $0.40 | First-pass decision + field analysis |
 | 2 | DeepSeek V3.2 | $0.14 / $0.28 | Complex reasoning (multi-step forms) |
 | 3 | Gemini 3.1 Pro | $0.20 / $1.50 | Open-ended "tell us about yourself" |
-| 4 | Claude Sonnet 4.6 | $3.00 / $15.00 | Vision-only fallback (visual elements) |
+| 4 | **MiniMax M3** | $0.60 / $2.40 | **Vision — 5× cheaper than Claude, native multimodal** |
+| 4b | Gemini 3.5 Flash | $1.50 / $9.00 | Vision fallback if MiniMax unavailable |
 
 Average cost per application: **$0.005 – $0.02** (mostly tier 0/1). See [`docs/LLM_BENCHMARK.md`](docs/LLM_BENCHMARK.md) for the full benchmark reasoning.
 
