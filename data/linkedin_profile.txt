@@ -1,0 +1,474 @@
+0 notifications
+Skip to search
+Skip to main content
+Skip to primary content
+Skip to aside
+Skip to footer
+Home
+My Network
+Jobs
+Messaging
+Notifications
+Me
+For Business
+
+Try Premium for €0
+
+Mauro Lo Presti
+
+QA Automation Engineer | AI Systems & LLM Evaluation | Python · Playwright
+
+Resources
+Enhance profile
+Add section
+Open to
+Mauro Lo Presti
+
+QA Automation Engineer | AI Systems & LLM Evaluation | Python · Playwright
+
+Agrigento, Sicily, Italy
+
+·
+
+Contact info
+
+Namirial
+
+200 connections
+
+Open to
+Add section
+Enhance profile
+Resources
+
+Open to work
+
+Quality Assurance Automation Engineer roles
+
+Show details
+
+Analytics
+
+Private to you
+
+25 profile views
+
+Discover who’s viewed your profile.
+
+0 post impressions
+
+Start a post to increase engagement.
+
+Past 7 days
+
+16 search appearances
+
+See how often you appear in search results.
+
+Show all
+About
+
+QA Automation Engineer specializing in test framework design for enterprise digital platforms, with a strong focus on AI-augmented quality engineering.
+
+Over the past year, I have built and deployed a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures — correlating data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes.
+
+
+Core competencies:
+• Test automation: Python, Pytest, Playwright, Selenium, Appium
+• AI tooling: Claude Code, MCP protocol, multi-agent orchestration, prompt engineering
+• DevOps: Jenkins CI/CD, Jira, Zephyr, Dynatrace APM, Bitbucket
+• Cross-platform: Web, mobile (iOS/Android), API validation
+• Languages: Italian (native), English (professional — USA & UK experience)
+… more
+
+Top skills
+
+Problem solving • Lingua inglese • Analisi dei dati statistici • Python • Test automatizzato del software
+
+Activity
+
+207 followers
+
+Create a post
+
+Mauro Lo Presti reposted this
+
+Nilambari Patil
+
+ 
+ • 3rd+
+
+Senior QA Analyst @ Scanbo | QA Leader | QA Mentor | Expert - Selenium & Playwright | Test Automation Architect | Advanced Test Reporting | Building High-Performance Automation Frameworks | Ex- WorkDo, Xcellence, Embel |
+
+1mo • 
+
+🚨 “Bug in Production!” — And QA Gets Blamed First? 
+
+Sounds familiar to every QA Engineer out there 👨‍💻👩‍💻
+
+🔹 Management: “Why didn’t QA catch it?”
+🔹 Dev Team: “We changed the code last minute!”
+🔹 Sales Team: “We promised early delivery!”
+🔹 Design Team: “UI changed again!”
+🔹 Support Team: “Customers are angry!”
+
+But here’s the truth 👇
+
+✅ QA doesn’t create bugs
+✅ QA helps identify risks early
+✅ QA improves product quality
+✅ QA protects user experience
+
+A strong QA team is not a blocker — it’s a quality partner for the entire product team 💯
+
+Respect the testers who work behind the scenes to make every release smoother, stable, and reliable 🚀
+
+👏 Support • Appreciate • Trust QA Engineers
+
+#QA #SoftwareTesting #QualityAssurance #Testing #QAEngineer #AutomationTesting #ManualTesting #BugLife #Tech #SoftwareDevelopment #TesterLife #Selenium #APITesting #QualityMatters #EngineeringCulture #TechInNilambari
+
+… more
+
+460
+13
+48
+
+Mauro Lo Presti reposted this
+
+Marta Della Valle
+
+ 
+ • 2nd
+
+Co-Founder & CEO @Mastro HR
+
+Book an appointment
+
+7mo • 
+
+Io sono senza parole. 
+
+Non riesco a crederci.
+
+Ma come si fa a perdere un candidato così?
+
+Azienda IT/software da 10 milioni di fatturato circa, ricerca aperta da un paio di mesi, finalmente trovano il candidato perfetto…
+
+…e niente, per 2K di RAL in più preferiscono perdere il candidato.
+
+Probabilmente il CEO non si è reso conto che spende di più facendo ripartire la ricerca quasi da zero (l’altro candidato finalista ha accettato un’altra offerta) rispetto a pagare questi 2K extra di RAL.
+
+Mi è capitato spesso di intervistare HR e di sentirmi dire che in alcuni casi si perde il candidato giusto perché è fuori budget, ma non per cifre così irrisorie.
+
+Se sei un HR o un candidato e stai leggendo questo post, per favore, puoi dirmi cosa ne pensi? Ti sono mai capitate situazioni simili?
+
+PS. Lo specifico per evitare polemiche in anticipo: non è un nostro cliente perché noi non siamo un’agenzia, ma offriamo la piattaforma Mastro HR alle aziende, la quale fa risparmiare un sacco di tempo agli HR, automatizzando le attività noiose (ad esempio lo screening).
+… more
+
+Show translation
+303
+200
+3
+
+Mauro Lo Presti
+
+ 
+ • You
+
+QA Automation Specialist
+
+3yr • 
+
+Giacomo Ciarlini
+
+ 
+ • 2nd
+
+Co-Founder & CIO at Datapizza 🍕
+
+3yr • Edited • 
+
+💣 Annuncio bomba nel mondo AI 💣
+
+Ieri sera è stato rilasciato Llama v2 🦙, la nuova versione dell’AI generativa OpenSource di Meta.
+
+ChatGPT ha un serio competitor OpenSource!
+
+Questo ha implicazioni enormi❗
+
+Da SUBITO ricercatori e aziende hanno accesso a un potente modello generativo Opensource, che ha capacità comparabili a ChatGPT 3.5, e possono ulteriormente addestrarlo per migliorarlo. 🔬
+
+Questo notizia è potentissima, anche perchè viene insieme all’annuncio di un’ulteriore partnership da Meta e Microsoft, che ormai sembrano alleati inseparabili: sia Llama che Llama v2 saranno disponibili sul cloud Azure di Microsoft.
+
+Questo significa che in modo sempre più facile aziende e builders avranno accesso a potenti “foundational models” che sono facili da specializzare (fine tuning) e distribuire. 🛠️
+
+Inoltre è free commercial license, che significa che ogni azienda può usare Llama per costruire altri business o migliorare il proprio.
+
+Ma…
+Perchè Microsoft e Meta si allineano così tanto sull’AI? 🤝
+🟢 Meta non ha un’infrastruttura per fare serving dei modelli, quindi si appoggia ad Azure
+🟢 Microsoft è contenta, perchè cattura il volume di richieste API che verranno fatte a questo genere di modelli
+🟢 Entrambe sono contente, poi, perchè mettono a fattore comune i muscoli ingegneristici e di ricerca sul settore AI. OpenAI e il FAIR (Facebook AI Research) sono nei top 3 laboratori di ricerca AI
+🟢 Entrambe le aziende condividono una visione “ottimista” e accelerazionista del futuro dell’AI (e ti credo, coi soldi che ci faranno…)
+Ma Google invece? 🤔
+
+Notoriamente l’azienda ha una posizione più difensiva per quanto riguarda l’AI generativa, ed ha anche la spada di Damocle sulla testa: il dilemma dell’innovatore. ⚔️
+
+Rischiare di intaccare il suo business di Google Search, lanciando un prodotto che potenzialmente ne cannibalizza le revenues?
+
+1% di impatto su Search = miliardi di $, quindi bisogna essere cauti. 💰
+
+In ogni caso, vista la progressiva decentralizzazione della ricerca attorno a “foundational models” OpenSource, anche Google dovrà farci i conti. 💡
+
+Meta sembra invece aver già deciso di non combatterla, anzi aiutare ad innescarla. Vedremo che succede!
+
+In ogni caso la frase di Satya Nadella, CEO di Microsoft, che alle trimestrali fa il ghigno e dice “Yes, we made Google dance”, non me la scorderò mai.
+
+Credo che stanotte qualcuno a Google non dormirà sogni tranquilli. 😁
+
+Ti ricordo che alle domani alle 18:30 farò una live su Datapizza da 1:30h, su Ai generativa & ChatGPT, le basi del prompting e come usare Code Interpreter! ⏰
+
+-> https://lnkd.in/dd2xRBrp
+
+Non mancare, ne vale la pena! 👌
+
+#ai #meta #llama #opensource #artificialintelligence #chatgpt
+… more
+
+Show translation
+​
+​
+​
+
+Mauro Lo Presti
+
+ 
+ • You
+
+QA Automation Specialist
+
+3yr • 
+
+Ciao a tutti, sto cercando un nuovo lavoro come Junior Data Engineer e apprezzerei il vostro sostegno. Grazie in anticipo per eventuali contatti, consigli o opportunità che potrete offrirmi. #OpenToWork #datavisualization #python #sqlserver #data #lavoro #engineer 
+… more
+
+Show translation
+1
+​
+1
+
+Mauro Lo Presti
+
+ 
+ • You
+
+QA Automation Specialist
+
+3yr • 
+
+🤖Technology Investor Club: Artificial Intelligence, Data Science, Fintech, IoT, Robotics & Cloud AI
+
+Muhammad Aurangzaib, PMP® • 2nd
+
+3yr • 
+
+Harvard University has revealed its plans to integrate artificial intelligence (AI) into its popular coding class, aiming to enhance the learning experience. The upcoming introduction of the "CS50 bot," similar to ChatGPT , is intended to assist both professors and students by addressing common queries and offering feedback on code design and errors.
+#ai #artificialintelligence #coding #design #experience #learning #students #university 
+… more
+
+​
+​
+​
+
+Mauro Lo Presti
+
+ 
+ • You
+
+QA Automation Specialist
+
+3yr • 
+
+Ricopro una nuova posizione lavorativa: Studente presso Generation Italy!
+
+Show translation
+
+Starting a new position
+
+1
+​
+​
+Show all
+Profile language
+Italiano
+English
+Public profile & URL
+
+www.linkedin.com/in/maurolopresti
+
+Who your viewers also viewed
+
+Private to you
+
+Quality Assurance Tester at Kineton
+
+View
+
+Someone at Università degli Studi di Napoli Federico II
+
+View
+
+Someone at Namirial
+
+View
+
+Someone at SAE Institute Milano
+
+View
+People you may know
+
+From your company
+
+Andrea Gelli 
+
+· 2nd
+
+Product & Process Improvement Manager | Agile & Lean Thinking | Digital Innovation
+
+Connect
+
+Tommaso Marinelli 
+
+· 2nd
+
+Software Engineer & Cloud Solution Architect
+
+Connect
+
+Libero Rignanese 
+
+· 2nd
+
+Director - Onboarding, Archiving, REM @Namirial Group
+
+Connect
+
+Andrea Bisello 
+
+· 2nd
+
+Quality Assurance Team Manager
+
+Connect
+
+Federico Simonetti 
+
+· 2nd
+
+I breathe new life into legacy code, turning old logic into modern magic.
+
+Connect
+Show all
+You might like
+
+Pages for you
+
+TeamSystem
+
+Software Development
+
+135,974 followers
+
+Gerardo & 22 other connections follow this page
+
+Follow
+
+Zucchetti
+
+IT Services and IT Consulting
+
+170,751 followers
+
+Carmine & 20 other connections follow this page
+
+Follow
+Show all
+
+About
+
+Accessibility
+
+Talent Solutions
+
+Community Guidelines
+
+Careers
+
+Marketing Solutions 
+
+Privacy & Terms
+
+Ad Choices
+
+Advertising
+
+Sales Solutions
+
+Mobile
+
+Small Business
+
+Safety Center
+
+LinkedIn Corporation © 2026
+
+Questions?
+
+Visit our Help Center.
+
+Manage your account and privacy
+
+Go to your Settings.
+
+Recommendation transparency
+
+Learn more about Recommended Content.
+
+Select language
+
+العربية (Arabic)
+বাংলা (Bangla)
+Čeština (Czech)
+Dansk (Danish)
+Deutsch (German)
+Ελληνικά (Greek)
+English (English)
+Español (Spanish)
+فارسی (Persian)
+Suomi (Finnish)
+Français (French)
+हिंदी (Hindi)
+Magyar (Hungarian)
+Bahasa Indonesia (Indonesian)
+Italiano (Italian)
+עברית (Hebrew)
+日本語 (Japanese)
+한국어 (Korean)
+मराठी (Marathi)
+Bahasa Malaysia (Malay)
+Nederlands (Dutch)
+Norsk (Norwegian)
+ਪੰਜਾਬੀ (Punjabi)
+Polski (Polish)
+Português (Portuguese)
+Română (Romanian)
+Русский (Russian)
+Svenska (Swedish)
+తెలుగు (Telugu)
+ภาษาไทย (Thai)
+Tagalog (Tagalog)
+Türkçe (Turkish)
+Українська (Ukrainian)
+Tiếng Việt (Vietnamese)
+简体中文 (Chinese (Simplified))
+正體中文 (Chinese (Traditional))

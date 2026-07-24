@@ -1,0 +1,38 @@
+{
+  "first_name": "Mauro",
+  "last_name": "Lo Presti",
+  "email": "",
+  "phone": "",
+  "linkedin_url": "https://www.linkedin.com/in/maurolopresti/",
+  "github_url": "",
+  "portfolio_url": "",
+  "city": "Agrigento",
+  "region": "Sicily",
+  "country": "Italy",
+  "years_experience": 1,
+  "skills_short": "Problem solving, Lingua inglese, Analisi dei dati statistici, Python, Test automatizzato del software",
+  "skills_full": "QA Automation Engineer specializing in test framework design for enterprise digital platforms, with a strong focus on AI-augmented quality engineering. Over the past year, I have built and deployed a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures — correlating data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes. Core competencies: • Test automation: Python, Pytest, Playwright, Selenium, Appium • AI tooling: Claude Code, MCP protocol, multi-agent orchestration, prompt engineering • DevOps: Jenkins CI/CD, Jira, Zephyr, Dynatrace APM, Bitbucket • Cross-platform: Web, mobile (iOS/Android), API validation • Languages: Italian (native), English (professional — USA & UK experience) … more",
+  "desired_role": "Senior QA Automation Engineer / SDET",
+  "availability": "Immediata",
+  "salary_expectation": "45-60k EUR",
+  "work_authorization": "Cittadino UE",
+  "notice_period": "0",
+  "languages": "Inglese (professional — USA & UK experience)",
+  "cover_letter_summary": "QA Automation Engineer focused on AI-augmented quality engineering. Specialized in test framework design for enterprise digital platforms. Recently built a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures across Jenkins, Dynatrace, and Bitbucket, cutting MTTR from hours to minutes. Expert in Python, Playwright, Selenium, and multi-agent orchestration. Native Italian, professional English.",
+  "cv_text": "",
+  "extra_questions": {
+    "Tell us about yourself": "I'm a QA Automation Engineer focused on AI-augmented quality engineering. I design and ship test frameworks for enterprise digital platforms, and I've recently built a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures across Jenkins, Dynatrace, and Bitbucket, cutting MTTR from hours to minutes. My core stack is Python, Pytest, Playwright, and Selenium, with cross-platform experience across web, mobile, and API. I'm a native Italian speaker with professional English, and I thrive in distributed teams across EU/US time zones.",
+    "Why do you want to work here?": "Your team is building AI-native quality engineering at scale, and that's exactly where I want to contribute. I'd bring my experience shipping the multi-agent CI/CD failure investigator, and combine it with the platform leverage your infrastructure provides. I thrive in distributed teams and your open-source culture matches how I work best.",
+    "What is your biggest technical achievement?": "Built a production multi-agent AI system that autonomously investigates CI/CD pipeline failures. It correlates data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes. Currently in production at Namirial."
+  },
+  "red_flags": [
+    "5+ years minimum",
+    "Java-only",
+    "On-site mandatory Milano",
+    "No AI / LLM focus",
+    "QA Manager (non IC)",
+    "Freelance P.IVA only"
+  ],
+  "_source": "linkedin",
+  "_extracted_at": "2026-07-24"
+}
