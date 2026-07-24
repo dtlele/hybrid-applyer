@@ -8,6 +8,7 @@ secrets/
 
 # Browser state
 data/chrome_profile/
+data/chrome_profiles/
 data/browser_state/
 data/patchright_profile/
 *.zip
