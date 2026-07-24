@@ -55,17 +55,24 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set +e
           git config user.name "hybrid-applyer-bot"
           git config user.email "bot@hybrid-applyer.local"
           BRANCH="${{ steps.name.outputs.branch }}"
+          BASE="${{ inputs.base_branch }}"
+          # When triggered by push (not dispatch), base_branch is empty — default to main
+          if [ -z "$BASE" ]; then
+            BASE="main"
+          fi
           git checkout -B "$BRANCH"
           git push -f origin "$BRANCH"
 
-          # Build PR body
-          BODY="## 🤖 Auto-branch session
+          # Build PR body (no embedded $ to avoid bash interpolation issues)
+          BODY="$(cat <<EOF
+          ## 🤖 Auto-branch session
 
-          **Branch**: \`$BRANCH\`
-          **Triggered by**: ${{ github.event_name }}
+          **Branch**: \`${BRANCH}\`
+          **Triggered by**: ${GITHUB_EVENT_NAME}
           **Timestamp**: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
           ${{ inputs.description }}
@@ -73,13 +80,19 @@ jobs:
           ---
           This PR was created automatically by the **auto-branch** workflow.
           Review, request changes, or merge.
-          "
+          EOF
+          )"
 
+          # Try to create the PR. Labels may not exist — that's OK.
           gh pr create \
-            --base "${{ inputs.base_branch }}" \
-            --head "$BRANCH" \
+            --base "${BASE}" \
+            --head "${BRANCH}" \
             --title "auto: ${{ inputs.slug }}" \
-            --body "$BODY" \
-            --label "auto-branch" \
-            --label "needs-review" \
-            || echo "PR already exists or could not be created"
+            --body "${BODY}" \
+            --label "auto-branch" 2>/dev/null || \
+          gh pr create \
+            --base "${BASE}" \
+            --head "${BRANCH}" \
+            --title "auto: ${{ inputs.slug }}" \
+            --body "${BODY}" || \
+          echo "ℹ️ PR could not be created automatically (may already exist or be empty)."
