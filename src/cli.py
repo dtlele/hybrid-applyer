@@ -13,7 +13,9 @@ Examples:
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
+from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -35,10 +37,12 @@ console = Console()
 profile_app = typer.Typer(help="Manage your user profile")
 scheduler_app = typer.Typer(help="Manage the auto-run scheduler")
 kb_app = typer.Typer(help="Inspect the knowledge base")
+linkedin_app = typer.Typer(help="LinkedIn: extract profile, run HR audit, manage question bank")
 
 app.add_typer(profile_app, name="profile")
 app.add_typer(scheduler_app, name="scheduler")
 app.add_typer(kb_app, name="kb")
+app.add_typer(linkedin_app, name="linkedin")
 
 
 def _version_callback(value: bool) -> None:
@@ -149,6 +153,107 @@ def profile_show() -> None:
 
     p = load_profile()
     console.print_json(data=p.model_dump(exclude={"cv_text", "api_keys"}, mode="json"))
+
+
+# ---- linkedin sub-commands ----
+
+
+@linkedin_app.command("extract")
+def linkedin_extract() -> None:
+    """Pull your profile from a running Chrome (--remote-debugging-port=9222)."""
+    import subprocess
+    rc = subprocess.call(
+        [sys.executable, "scripts/extract_linkedin_profile.py"],
+        cwd=Path.cwd(),
+    )
+    sys.exit(rc)
+
+
+@linkedin_app.command("show")
+def linkedin_show() -> None:
+    """Show the last-extracted LinkedIn profile data (raw)."""
+    p = Path("data/linkedin_profile.json")
+    if not p.exists():
+        console.print("[red]No LinkedIn data yet. Run:[/] hybrid-applyer linkedin extract")
+        sys.exit(1)
+    console.print_json(data=json.loads(p.read_text(encoding="utf-8")))
+
+
+@linkedin_app.command("audit")
+def linkedin_audit() -> None:
+    """Show the HR audit report (docs/PROFILE_AUDIT.md)."""
+    p = Path("docs/PROFILE_AUDIT.md")
+    if not p.exists():
+        console.print("[red]No audit file. Expected at docs/PROFILE_AUDIT.md[/]")
+        sys.exit(1)
+    console.print(p.read_text(encoding="utf-8"))
+
+
+@linkedin_app.command("questions")
+def linkedin_questions() -> None:
+    """Open the HR question bank."""
+    p = Path("data/hr_questions_bank.json")
+    if not p.exists():
+        console.print("[red]No questions bank. Expected at data/hr_questions_bank.json[/]")
+        sys.exit(1)
+    data = json.loads(p.read_text(encoding="utf-8"))
+    n = len(data.get("questions", {}))
+    console.print(f"[green]{n} questions tracked.[/] Open [cyan]{p.absolute()}[/] to edit.")
+    cats: dict[str, int] = {}
+    for q in data.get("questions", {}).values():
+        c = q.get("category", "?")
+        cats[c] = cats.get(c, 0) + 1
+    for c, nn in sorted(cats.items()):
+        console.print(f"  - [yellow]{c}[/]: {nn}")
+
+
+@linkedin_app.command("set")
+def linkedin_set(
+    field: str = typer.Argument(..., help="Field in data/user_profile.json (dot notation)"),
+    value: str = typer.Argument(..., help="New value"),
+) -> None:
+    """Set a field in data/user_profile.json (e.g. 'salary_expectation')."""
+    p = Path("data/user_profile.json")
+    if not p.exists():
+        console.print("[red]No profile yet.[/]")
+        sys.exit(1)
+    data = json.loads(p.read_text(encoding="utf-8"))
+    keys = field.split(".")
+    cur = data
+    for k in keys[:-1]:
+        if k not in cur:
+            cur[k] = {}
+        cur = cur[k]
+    cur[keys[-1]] = value
+    p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    console.print(f"[green]OK[/] Set {field} = {value[:80]}")
+
+
+@linkedin_app.command("add-question")
+def linkedin_add_question(
+    company: str = typer.Option(..., "--company", "-c", help="Company name"),
+    role: str = typer.Option(..., "--role", "-r", help="Role / position title"),
+    question: str = typer.Option(..., "--question", "-q", help="The question text"),
+    answer: str = typer.Option("", "--answer", "-a", help="Your draft answer (can be empty)"),
+    notes: str = typer.Option("", "--notes", "-n", help="Optional context"),
+) -> None:
+    """Add a new HR question to the bank from a real proposal."""
+    p = Path("data/hr_questions_bank.json")
+    data = json.loads(p.read_text(encoding="utf-8"))
+    new_key = f"q_{company.lower().replace(' ', '_')}_{len(data.get('questions', {}))+1}"
+    data.setdefault("questions", {})[new_key] = {
+        "category": "from_real_proposal",
+        "frequency": "once",
+        "difficulty": "unknown",
+        "ai_involvement": "unknown",
+        "current_answer": answer,
+        "_company": company,
+        "_role": role,
+        "_notes": notes,
+        "_question_text": question,
+    }
+    p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    console.print(f"[green]OK[/] Added question [cyan]{new_key}[/] from {company} / {role}")
 
 
 # ---- scheduler sub-commands ----
