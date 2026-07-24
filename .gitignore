@@ -52,6 +52,13 @@ wheels/
 *.egg
 MANIFEST
 
+# Internal profile extraction artifacts (regenerable)
+data/_test_*.html
+data/linkedin_profile.html
+data/linkedin_profile.txt
+data/linkedin_profile.json
+logs/
+
 # Virtual envs
 .venv/
 venv/
