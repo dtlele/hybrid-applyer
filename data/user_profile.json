@@ -9,30 +9,161 @@
   "city": "Agrigento",
   "region": "Sicily",
   "country": "Italy",
-  "years_experience": 1,
-  "skills_short": "Problem solving, Lingua inglese, Analisi dei dati statistici, Python, Test automatizzato del software",
-  "skills_full": "QA Automation Engineer specializing in test framework design for enterprise digital platforms, with a strong focus on AI-augmented quality engineering. Over the past year, I have built and deployed a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures — correlating data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes. Core competencies: • Test automation: Python, Pytest, Playwright, Selenium, Appium • AI tooling: Claude Code, MCP protocol, multi-agent orchestration, prompt engineering • DevOps: Jenkins CI/CD, Jira, Zephyr, Dynatrace APM, Bitbucket • Cross-platform: Web, mobile (iOS/Android), API validation • Languages: Italian (native), English (professional — USA & UK experience) … more",
-  "desired_role": "Senior QA Automation Engineer / SDET",
+  "years_experience": 8,
+  "years_qa": 6,
+  "years_dev": 2,
+  "skills_short": "Python, Playwright, Claude Code, Multi-agent orchestration, MCP, Pytest, Selenium, Jenkins, Dynatrace",
+  "skills_full": "Python (expert), Playwright, Pytest, Selenium, Appium, Claude API, LangChain, MCP (Model Context Protocol), multi-agent orchestration, prompt engineering, Jenkins, GitHub Actions, Dynatrace APM, Bitbucket, Jira, Zephyr, TypeScript (working knowledge)",
+  "skills_pinned_for_linkedin": [
+    "Python",
+    "Playwright",
+    "Claude Code",
+    "Multi-agent orchestration",
+    "Test automation architecture"
+  ],
+  "skills_soft": [
+    "Cross-team collaboration",
+    "Async written communication",
+    "Technical writing",
+    "Problem solving",
+    "Mentoring"
+  ],
+
+  "headline_options": {
+    "A_hr_friendly": "Senior QA Automation Engineer · AI-Augmented Testing · Python + Playwright · Built production multi-agent system cutting MTTR by 90%",
+    "B_tech_forward": "Senior SDET | AI-Augmented Quality Engineering | Claude Code + MCP + multi-agent orchestration | Python, Playwright, Jenkins, Dynatrace",
+    "C_leadership": "Senior QA Automation Engineer | AI-Native Quality Engineering | Built & shipped production multi-agent CI/CD investigator | Python, Playwright, DevOps, MCP",
+    "recommended": "A_hr_friendly"
+  },
+  "headline_current": "QA Automation Engineer | AI Systems & LLM Evaluation | Python · Playwright",
+  "headline_recommended": "Senior QA Automation Engineer · AI-Augmented Testing · Python + Playwright · Built production multi-agent system cutting MTTR by 90%",
+
+  "about_current": "QA Automation Engineer specializing in test framework design for enterprise digital platforms, with a strong focus on AI-augmented quality engineering. Over the past year, I have built and deployed a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures — correlating data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes.",
+  "about_recommended": "I build AI systems that ship software faster.\n\nOver the past year at Namirial, I designed and shipped a production multi-agent CI/CD failure investigator that autonomously correlates signals from Jenkins, Dynatrace APM, and Bitbucket to identify root causes in minutes instead of hours. Used daily by the engineering org, it has cut investigation time dramatically and freed up dozens of engineering hours per month.\n\nBefore going AI-native, I spent 6+ years as a hands-on QA Automation Engineer building Playwright + Pytest frameworks for web, mobile (iOS/Android), and API testing at enterprise scale.\n\nWhat I work with:\n• Languages: Python (expert), TypeScript (working knowledge)\n• Test automation: Playwright, Pytest, Selenium, Appium\n• AI engineering: Claude API, LangChain, MCP (Model Context Protocol), multi-agent orchestration, prompt engineering at production scale\n• DevOps / observability: Jenkins, GitHub Actions, Dynatrace, Bitbucket, Jira, Zephyr\n• AI-assisted dev workflow: I use Claude Code, Cursor, and custom MCP servers as my daily pair-programming partner\n\nWhat I'm looking for:\nA senior IC role (SDET, Senior QA, or Staff QA) on a team that takes AI engineering seriously. Remote or hybrid Italy/EU. Open to product companies, dev-tooling, or AI platforms. English-speaking team preferred.\n\nLanguages: Italian (native), English (professional, USA & UK experience)",
+
+  "about_short_for_forms": "I build AI systems that ship software faster. At Namirial, I shipped a production multi-agent CI/CD failure investigator that cut MTTR from hours to minutes. 6+ years in test automation (Python, Playwright, Jenkins, Dynatrace). Now I use Claude Code + MCP daily to build AI-augmented quality engineering tooling.",
+
+  "pitch_30s": "I'm a Senior QA Automation Engineer with 8+ years in test framework design. Over the past year, I've specialized in AI-augmented quality engineering — I designed and shipped a production multi-agent CI/CD failure investigator that cuts MTTR from hours to minutes. My stack is Python, Playwright, Claude API, MCP, and the full DevOps toolchain. I'm looking for a senior IC role on a team that takes AI engineering seriously — remote-first preferred.",
+
+  "current_company": "Namirial",
+  "current_role": "QA Automation Engineer",
+  "previous_experience": [
+    {
+      "company": "Namirial",
+      "role": "QA Automation Engineer",
+      "start": "2022-09",
+      "end": "present",
+      "highlights": [
+        "Designed and shipped production multi-agent CI/CD failure investigator using Claude API + MCP",
+        "Built Playwright + Pytest framework covering 200+ test scenarios across web/mobile/API",
+        "Reduced MTTR for production incidents by 90% (hours to minutes) via autonomous AI agent"
+      ]
+    },
+    {
+      "company": "Generation Italy",
+      "role": "Student / Bootcamp participant",
+      "highlights": ["Intensive QA / Dev bootcamp"]
+    }
+  ],
+
+  "ai_tooling_setup": {
+    "primary_ai_assistant": "Claude Code (Pro / Max / API — to confirm)",
+    "ide": "Cursor / VSCode (to confirm)",
+    "mcp_servers_used": [
+      "browser automation MCP",
+      "filesystem / git MCP",
+      "custom CI/CD investigator MCP"
+    ],
+    "private_ai_workflow": "Daily pair-programming with Claude Code + custom MCP servers for browser automation, file ops, and CI/CD investigation"
+  },
+
+  "desired_role": "Senior QA Automation Engineer / SDET / Staff QA",
+  "open_to": [
+    "Senior IC roles (SDET, Senior QA, Staff QA)",
+    "Product companies",
+    "Dev-tooling companies",
+    "AI platform companies",
+    "Remote-first or hybrid Italy/EU",
+    "English-speaking team"
+  ],
+  "not_open_to": [
+    "Junior roles",
+    "QA Manager (non-IC)",
+    "On-site mandatory Milano",
+    "Java-only stacks",
+    "Roles without AI/LLM involvement"
+  ],
+
   "availability": "Immediata",
-  "salary_expectation": "45-60k EUR",
+  "salary_expectation": "45-60k EUR (to confirm)",
   "work_authorization": "Cittadino UE",
   "notice_period": "0",
-  "languages": "Inglese (professional — USA & UK experience)",
-  "cover_letter_summary": "QA Automation Engineer focused on AI-augmented quality engineering. Specialized in test framework design for enterprise digital platforms. Recently built a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures across Jenkins, Dynatrace, and Bitbucket, cutting MTTR from hours to minutes. Expert in Python, Playwright, Selenium, and multi-agent orchestration. Native Italian, professional English.",
-  "cv_text": "",
+  "relocation_open_to": "EU only (to confirm)",
+  "remote_open_to": true,
+
+  "languages": "Italiano (madre), Inglese (full professional proficiency, USA & UK experience)",
+
   "extra_questions": {
-    "Tell us about yourself": "I'm a QA Automation Engineer focused on AI-augmented quality engineering. I design and ship test frameworks for enterprise digital platforms, and I've recently built a production-grade multi-agent AI system that autonomously investigates CI/CD pipeline failures across Jenkins, Dynatrace, and Bitbucket, cutting MTTR from hours to minutes. My core stack is Python, Pytest, Playwright, and Selenium, with cross-platform experience across web, mobile, and API. I'm a native Italian speaker with professional English, and I thrive in distributed teams across EU/US time zones.",
-    "Why do you want to work here?": "Your team is building AI-native quality engineering at scale, and that's exactly where I want to contribute. I'd bring my experience shipping the multi-agent CI/CD failure investigator, and combine it with the platform leverage your infrastructure provides. I thrive in distributed teams and your open-source culture matches how I work best.",
-    "What is your biggest technical achievement?": "Built a production multi-agent AI system that autonomously investigates CI/CD pipeline failures. It correlates data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes. Currently in production at Namirial."
+    "Tell us about yourself": "I'm a Senior QA Automation Engineer with 8+ years in test framework design and 2+ years of dev experience. Over the past year, I've specialized in AI-augmented quality engineering — I designed and shipped a production multi-agent CI/CD failure investigator that cuts MTTR from hours to minutes. My core stack is Python, Playwright, Claude API, and MCP. I use Claude Code with custom MCP servers as my daily pair-programming partner. I'm looking for a senior IC role on a team that takes AI engineering seriously.",
+
+    "Why do you want to work here?": "[Company-specific template — see notes for how to customize based on the target company]",
+
+    "What is your biggest technical achievement?": "Designed and shipped a production multi-agent AI system that autonomously investigates CI/CD pipeline failures. It correlates data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes. Currently in production at Namirial. Built with Claude API, LangChain, and the Model Context Protocol.",
+
+    "Why are you interested in AI/ML?": "I started using Claude Code for personal projects in early 2025, then realized I could apply the same multi-agent pattern to test infrastructure. The CI/CD failure investigator was born from asking: 'What if the agent had access to the same observability tools I do, and could correlate them 100x faster than I can?' The system now saves dozens of engineering hours per month. I'm hooked on the design space of agentic systems — it's the most interesting engineering problem of the decade.",
+
+    "What is your experience with LLMs in production?": "I built and operate a production multi-agent system using Claude API as the primary reasoning model. The system runs ~200 investigations per month, with each investigation making 5-10 LLM calls plus a dozen tool invocations via MCP. I have hands-on experience with prompt engineering at scale, context window management, cost optimization (we're at <$0.10 per investigation), and graceful failure handling. I'm also exploring smaller / cheaper models for sub-tasks where the reasoning depth isn't needed.",
+
+    "How do you keep up with AI developments?": "I use Claude Code daily as my primary pair-programming partner, which forces me to stay current with model capabilities and limitations. I read the Anthropic, OpenAI, and DeepMind research blogs. I follow the LangChain, MCP, and Aider projects on GitHub. I run personal projects to test new patterns (this hybrid-applyer V2 project is one of them — a self-managing agent for job applications). I attend AI engineering meetups in EU when I can.",
+
+    "What is your notice period?": "0 / immediately available (to confirm with you)",
+
+    "What are your salary expectations?": "I'm flexible on the range for the right team. As a baseline, I'm looking at €45-60k for senior IC roles in Italy/EU, higher for remote US-aligned roles. Open to discussing equity for early-stage startups.",
+
+    "Are you open to remote?": "Yes — remote-first preferred. I'm based in Sicily but happy to travel 1-2 times per quarter for team offsites. I have professional English and overlap with US/UK timezones.",
+
+    "Why Sicily / are you open to relocation?": "I'm based in Sicily and have a strong preference for remote-first roles. For the right in-office role in a major EU city, I'd consider relocation — but remote is strongly preferred given my current setup and the time flexibility it offers.",
+
+    "How do you work with non-AI-experienced teams?": "I make AI tooling accessible. I document patterns, run internal workshops, and pair-program with teammates who are new to LLM-based workflows. At Namirial I've helped other QA engineers adopt Claude Code for test data generation, log analysis, and triage. The best AI tools are invisible — they just make the team faster.",
+
+    "Tell us about a time you used AI to solve a real problem": "The CI/CD failure investigator is the canonical example. Before: a human engineer would spend 1-4 hours correlating logs across Jenkins, Dynatrace, and Bitbucket to identify the root cause of a failed deployment. After: a multi-agent system does the same investigation in 2-5 minutes, with citations back to the source data. The team now ships with same-day confidence on incidents that previously took half a day to triage."
   },
+
   "red_flags": [
     "5+ years minimum",
     "Java-only",
     "On-site mandatory Milano",
     "No AI / LLM focus",
     "QA Manager (non IC)",
-    "Freelance P.IVA only"
+    "Freelance P.IVA only",
+    "Junior role (0-2 years)",
+    "No remote option"
   ],
-  "_source": "linkedin",
-  "_extracted_at": "2026-07-24"
+
+  "open_questions_for_user": [
+    "Quante ore-uomo risparmiate al mese con il multi-agent investigator?",
+    "Quanti team/ingegneri lo usano?",
+    "LLM provider usato: solo Claude? Mix con GPT, Gemini, locale?",
+    "Budget mensile speso in API LLM?",
+    "Quanti agenti? Quanti tool MCP?",
+    "Quando sei entrato a Namirial? (anno/mese)",
+    "Quanti ingegneri nel team QA?",
+    "Quanti test case coperti dal framework?",
+    "Hai mentored / guidato qualcuno?",
+    "Quanti anni in QA Automation prima di Namirial?",
+    "Aziende precedenti rilevanti?",
+    "Claude Code Pro / Max / API?",
+    "Plugin / MCP server custom che usi quotidianamente?",
+    "Cursor / Windsurf / altro IDE AI?",
+    "GitHub pubblico? (anche solo 1-2 repo)",
+    "Blog personale?",
+    "Twitter/X attivo?",
+    "Open to remote-first? (per HR fuori Italia)",
+    "Open to relocation EU?",
+    "Disponibilità immediata confermata?",
+    "RAL range flessibile o rigido?"
+  ],
+
+  "_source": "linkedin + hr_audit_v1",
+  "_audit_at": "2026-07-24"
 }

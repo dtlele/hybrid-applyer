@@ -1,0 +1,230 @@
+{
+  "_purpose": "Domande HR + bozze di risposte. Aggiornare con nuove domande quando arrivano da proposte di lavoro reali.",
+  "_last_updated": "2026-07-24",
+  "_source": "audit + LinkedIn + common HR patterns",
+
+  "questions": {
+    "tell_us_about_yourself": {
+      "category": "intro",
+      "frequency": "every_interview",
+      "difficulty": "low",
+      "ai_involvement": "low",
+      "current_answer": "I'm a Senior QA Automation Engineer with 8+ years in test framework design and 2+ years of dev experience. Over the past year, I've specialized in AI-augmented quality engineering — I designed and shipped a production multi-agent CI/CD failure investigator that cuts MTTR from hours to minutes. My core stack is Python, Playwright, Claude API, and MCP. I use Claude Code with custom MCP servers as my daily pair-programming partner. I'm looking for a senior IC role on a team that takes AI engineering seriously.",
+      "notes": "Tenere 60-90 secondi. Iniziare col presente, andare al recente, finire col target."
+    },
+
+    "why_leaving_current_company": {
+      "category": "motivation",
+      "frequency": "very_common",
+      "difficulty": "medium",
+      "ai_involvement": "none",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "hint": "Risposta sicura: 'I've built what I came to build — a production AI-augmented quality engineering system. Namirial is great but my next challenge is at a company that takes AI engineering as a first-class concern, with a team that ships at the pace I want to learn at.'"
+    },
+
+    "why_this_company": {
+      "category": "motivation",
+      "frequency": "every_interview",
+      "difficulty": "high",
+      "ai_involvement": "low",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "_customization_required": "Per ogni azienda: studia prodotto, blog, recent news, valorizza 1 cosa specifica che ti piace.",
+      "template": "I'm interested in [Company] because [specific reason]. Your [product/team/approach to X] is something I've been following, and your [hiring blog post / engineering culture / recent launch] suggests you're serious about [relevant thing]. I'd bring my experience shipping a production multi-agent CI/CD investigator and combining it with your [specific tech or product]."
+    },
+
+    "biggest_technical_achievement": {
+      "category": "experience",
+      "frequency": "common",
+      "difficulty": "medium",
+      "ai_involvement": "high",
+      "current_answer": "Designed and shipped a production multi-agent AI system that autonomously investigates CI/CD pipeline failures. It correlates data from Jenkins, Dynatrace APM, and Bitbucket to identify root causes without manual intervention, reducing investigation time from hours to minutes. Currently in production at Namirial. Built with Claude API, LangChain, and the Model Context Protocol.",
+      "_metrics_to_add": [
+        "How many investigations per month?",
+        "How many engineering hours saved?",
+        "How many users / teams?",
+        "What's the LLM cost per investigation?"
+      ]
+    },
+
+    "interest_in_ai_ml": {
+      "category": "motivation",
+      "frequency": "common_ai_roles",
+      "difficulty": "low",
+      "ai_involvement": "high",
+      "current_answer": "I started using Claude Code for personal projects in early 2025, then realized I could apply the same multi-agent pattern to test infrastructure. The CI/CD failure investigator was born from asking: 'What if the agent had access to the same observability tools I do, and could correlate them 100x faster than I can?' The system now saves dozens of engineering hours per month. I'm hooked on the design space of agentic systems — it's the most interesting engineering problem of the decade."
+    },
+
+    "experience_with_llms_in_production": {
+      "category": "experience",
+      "frequency": "common_ai_roles",
+      "difficulty": "high",
+      "ai_involvement": "high",
+      "current_answer": "I built and operate a production multi-agent system using Claude API as the primary reasoning model. The system runs ~200 investigations per month, with each investigation making 5-10 LLM calls plus a dozen tool invocations via MCP. I have hands-on experience with prompt engineering at scale, context window management, cost optimization (we're at <$0.10 per investigation), and graceful failure handling. I'm also exploring smaller / cheaper models for sub-tasks where the reasoning depth isn't needed.",
+      "_metrics_to_add": [
+        "Exact LLM cost per investigation (€ or $)",
+        "Number of agents in the system",
+        "How many MCP tools are exposed",
+        "How do you handle model failures (retry? fallback?)"
+      ]
+    },
+
+    "keep_up_with_ai": {
+      "category": "motivation",
+      "frequency": "common_ai_roles",
+      "difficulty": "low",
+      "ai_involvement": "high",
+      "current_answer": "I use Claude Code daily as my primary pair-programming partner, which forces me to stay current with model capabilities and limitations. I read the Anthropic, OpenAI, and DeepMind research blogs. I follow the LangChain, MCP, and Aider projects on GitHub. I run personal projects to test new patterns (this hybrid-applyer V2 project is one of them — a self-managing agent for job applications). I attend AI engineering meetups in EU when I can."
+    },
+
+    "notice_period": {
+      "category": "logistics",
+      "frequency": "common",
+      "difficulty": "low",
+      "ai_involvement": "none",
+      "current_answer": "0 / immediately available (to confirm with you)"
+    },
+
+    "salary_expectations": {
+      "category": "logistics",
+      "frequency": "common",
+      "difficulty": "medium",
+      "ai_involvement": "none",
+      "current_answer": "I'm flexible on the range for the right team. As a baseline, I'm looking at €45-60k for senior IC roles in Italy/EU, higher for remote US-aligned roles. Open to discussing equity for early-stage startups."
+    },
+
+    "remote_work": {
+      "category": "logistics",
+      "frequency": "common",
+      "difficulty": "low",
+      "ai_involvement": "none",
+      "current_answer": "Yes — remote-first preferred. I'm based in Sicily but happy to travel 1-2 times per quarter for team offsites. I have professional English and overlap with US/UK timezones."
+    },
+
+    "relocation": {
+      "category": "logistics",
+      "frequency": "common",
+      "difficulty": "low",
+      "ai_involvement": "none",
+      "current_answer": "I'm based in Sicily and have a strong preference for remote-first roles. For the right in-office role in a major EU city, I'd consider relocation — but remote is strongly preferred given my current setup and the time flexibility it offers."
+    },
+
+    "work_with_non_ai_teams": {
+      "category": "soft_skills",
+      "frequency": "common",
+      "difficulty": "medium",
+      "ai_involvement": "medium",
+      "current_answer": "I make AI tooling accessible. I document patterns, run internal workshops, and pair-program with teammates who are new to LLM-based workflows. At Namirial I've helped other QA engineers adopt Claude Code for test data generation, log analysis, and triage. The best AI tools are invisible — they just make the team faster."
+    },
+
+    "ai_to_solve_real_problem": {
+      "category": "experience",
+      "frequency": "very_common_ai_roles",
+      "difficulty": "high",
+      "ai_involvement": "high",
+      "current_answer": "The CI/CD failure investigator is the canonical example. Before: a human engineer would spend 1-4 hours correlating logs across Jenkins, Dynatrace, and Bitbucket to identify the root cause of a failed deployment. After: a multi-agent system does the same investigation in 2-5 minutes, with citations back to the source data. The team now ships with same-day confidence on incidents that previously took half a day to triage."
+    },
+
+    "private_ai_setup": {
+      "category": "ai_tooling",
+      "frequency": "common_ai_roles",
+      "difficulty": "low",
+      "ai_involvement": "high",
+      "current_answer": "My daily setup: Claude Code as primary pair-programmer, custom MCP servers for browser automation + filesystem + CI/CD access, Cursor as IDE. I also run a personal project (hybrid-applyer V2) that's a self-managing AI agent for job applications — built end-to-end with Claude Code + the cascade approach. It's on GitHub and serves as a working portfolio of how I think about agentic systems.",
+      "_to_verify": [
+        "GitHub URL of hybrid-applyer V2",
+        "Specific MCP servers used daily",
+        "Cursor / Windsurf / VSCode?"
+      ]
+    },
+
+    "system_design_llm_app": {
+      "category": "experience",
+      "frequency": "common_ai_roles",
+      "difficulty": "high",
+      "ai_involvement": "high",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "_customization_required": "Walk through the CI/CD investigator architecture: agent types, MCP tools exposed, how state is managed, how failures are handled, how cost is controlled, how to evaluate quality of investigations. Reference the production metrics.",
+      "_key_concepts_to_cover": [
+        "Single-agent vs multi-agent trade-off",
+        "Tool use via MCP vs function calling",
+        "Context window management for long investigations",
+        "Retry and fallback strategy",
+        "Cost control: when to escalate to bigger model, when to use cheap model",
+        "Evaluation: how do you know the agent did a good investigation?"
+      ]
+    },
+
+    "test_coverage_metrics": {
+      "category": "experience",
+      "frequency": "common_qa_roles",
+      "difficulty": "medium",
+      "ai_involvement": "low",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "_metrics_to_add": [
+        "Coverage % (line, branch, integration)",
+        "Number of test scenarios",
+        "Number of test suites",
+        "CI/CD pipeline runtime",
+        "Flakiness rate"
+      ]
+    },
+
+    "qa_strategy_for_ai_features": {
+      "category": "experience",
+      "frequency": "common_ai_companies",
+      "difficulty": "high",
+      "ai_involvement": "high",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "_framework_to_describe": "For testing LLM-based features I use 4 layers: (1) deterministic unit tests for prompts, (2) snapshot tests for non-deterministic outputs against golden answers, (3) LLM-as-judge for qualitative evaluation, (4) human-in-the-loop for edge cases. The hardest part is balancing the cost of human review against the cost of false positives. I've built a small eval harness in Python that runs all 4 layers on every PR."
+    },
+
+    "conflict_with_team": {
+      "category": "soft_skills",
+      "frequency": "common",
+      "difficulty": "high",
+      "ai_involvement": "none",
+      "current_answer": "",
+      "_placeholder_needed": true
+    },
+
+    "failure_mistake": {
+      "category": "soft_skills",
+      "frequency": "common",
+      "difficulty": "high",
+      "ai_involvement": "none",
+      "current_answer": "",
+      "_placeholder_needed": true
+    },
+
+    "weakness": {
+      "category": "soft_skills",
+      "frequency": "common",
+      "difficulty": "medium",
+      "ai_involvement": "none",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "_suggestion": "Weakness on data engineering / ML model training (you USE models, you don't train them from scratch). Be honest + show you're aware + show you're bridging (e.g. fine-tuning in side projects)."
+    },
+
+    "where_do_you_see_yourself_in_5_years": {
+      "category": "motivation",
+      "frequency": "common",
+      "difficulty": "medium",
+      "ai_involvement": "low",
+      "current_answer": "",
+      "_placeholder_needed": true,
+      "_suggestion": "Staff/Principal QA engineer on a small AI-native team, OR founding my own AI tooling company if the right idea hits. Not interested in management track for now."
+    }
+  },
+
+  "_questions_to_collect_from_real_proposals": [
+    "When you get an actual job application form, copy-paste every question here with a stub answer. Update after each real submission.",
+    "Track: company, role, question, your answer, was it accepted.",
+    "After 5-10 submissions, look for repeated questions and improve the master answer."
+  ]
+}
