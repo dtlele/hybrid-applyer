@@ -46,7 +46,15 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             SLUG="${{ inputs.slug }}"
           else
-            SLUG="${GITHUB_REF#refs/heads/auto/}"
+            # Source branch is refs/heads/auto/<something> → strip to <something>
+            RAW="${GITHUB_REF#refs/heads/auto/}"
+            if [ -z "$RAW" ] || [ "$RAW" = "$GITHUB_REF" ]; then
+              # Fallback: use the head_branch from the event payload
+              RAW="${{ github.head_ref || github.ref_name || 'wip' }}"
+            fi
+            # Sanitize: keep only [a-z0-9-]
+            SLUG="$(echo "$RAW" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-+|-+$//g' | cut -c1-50)"
+            if [ -z "$SLUG" ]; then SLUG="wip"; fi
           fi
           BRANCH="auto/${TS}-${SLUG}"
           echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
