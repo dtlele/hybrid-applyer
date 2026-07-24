@@ -36,11 +36,12 @@ llm:
       cost_per_1m_out: 1.50
     - tier: 4
       name: "vision"
-      model: "MiniMaxAI/MiniMax-M3"
+      model: "MiniMaxAI/MiniMax-M2.5"
       when: "image fallback (screenshot when DOM fails)"
-      cost_per_1m_in: 0.60
-      cost_per_1m_out: 2.40
+      cost_per_1m_in: 0.30
+      cost_per_1m_out: 1.20
       max_calls_per_session: 5
+      note: "Native multimodal text+image+audio+video+music, 197K ctx, MIT weights, in prod since Feb 2026"
     - tier: "4b"
       name: "vision_fallback"
       model: "google/gemini-3.5-flash"

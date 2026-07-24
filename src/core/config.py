@@ -40,8 +40,11 @@ class Settings(BaseSettings):
     haiku_model: str = "google/gemini-3-flash"
     smart_model: str = "deepseek/deepseek-v3.2"
     pro_model: str = "google/gemini-3.1-pro-preview"
-    # Tier 4: MiniMax M3 (5x cheaper than Claude, native multimodal, 1M ctx, OSWorld 70%)
-    vision_model: str = "MiniMaxAI/MiniMax-M3"
+    # Tier 4: MiniMax M2.5 (native multimodal text+image+audio+video, $0.30/$1.20, 197K ctx)
+    # Same cost as M3 in our range (< 50K tokens), more stable (prod since Feb 2026).
+    # M3 wins on context (1M) and SWE-bench Pro (59.0) but those don't help for
+    # form screenshots.
+    vision_model: str = "MiniMaxAI/MiniMax-M2.5"
     vision_fallback_model: str = "google/gemini-3.5-flash"
     # Optional: GLM-5V-Turbo for self-hosted vision (open weights, 200K ctx, MIT)
     vision_local_model: str = "zai-org/glm-5v-turbo"

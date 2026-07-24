@@ -68,67 +68,69 @@ form reasoning (decide which field maps to which user data).
 Used for: cover letter generation, "tell us about yourself" answers,
 salary justification paragraphs.
 
-### Tier 4 — MiniMax M3 (the eye) — **CHANGED 2026-07-24**
+### Tier 4 — MiniMax M2.5 (the eye) — **CHANGED 2026-07-24 (twice)**
 
 **Was**: Claude Sonnet 4.6 ($3.00 / $15.00 per 1M tokens, 1M ctx)
-**Now**: **MiniMax M3** via OpenRouter ($0.60 / $2.40 per 1M tokens, 1M ctx)
+**Then** (morning): MiniMax M3 ($0.60 / $2.40 per 1M, 1M ctx, MSA)
+**Now** (evening): **MiniMax M2.5** ($0.30 / $1.20 per 1M, 197K ctx, native multimodal)
 
-#### Why the switch
+#### Why M2.5 (not M3, not Claude)
 
-| Property | Claude Sonnet 4.6 | MiniMax M3 | Gemini 3.5 Flash (fallback) |
-|---|---|---|---|
-| $/1M in/out | $3.00 / $15.00 | **$0.60 / $2.40** | $1.50 / $9.00 |
-| Context | 1M | **1M** | 1M |
-| SWE-bench Verified | 80.8% | **80.5%** | n/a |
-| MMMU Pro | 67.8% | **78.1%** | 83.5% (3.1 Pro), n/a Flash |
-| Multimodal training | add-on (2024) | **native from pretraining** | native |
-| Computer Use | yes (separate) | **yes (OSWorld 70%)** | yes (integrated 2026-06) |
-| Vision Evals (Roboflow) | n/a | n/a | **#1 of 21, 87.1%** |
-| OCR (olmOCR-Bench, 1351 pages) | frontier tier | **frontier tier (parità)** | frontier tier |
-| Open weights | no | **yes (released 2026-06-01)** | no |
-| Speed | standard | **4× faster (MSA)** | **4× faster than frontier** |
-| BrowseComp | 79.3 | **83.5** | n/a |
+| Property | Claude Sonnet 4.6 | MiniMax M3 | **MiniMax M2.5** | Gemini 3.5 Flash (fallback) |
+|---|---|---|---|---|
+| $/1M in/out | $3.00 / $15.00 | $0.60 / $2.40 (long-ctx) | **$0.30 / $1.20** | $1.50 / $9.00 |
+| Context | 1M | 1M | **197K** (enough for screenshots) | 1M |
+| SWE-bench Verified | 80.8% | 80.5% | **80.2%** | n/a |
+| SWE-bench Pro | n/a | 59.0% | n/a | n/a |
+| MMMU Pro | 67.8% | 78.1% | n/a | 83.5% (3.1 Pro), n/a Flash |
+| BrowseComp | 79.3 | 83.5 | **76.3%** | n/a |
+| Multimodal modalities | image | text+image+video | **text+image+audio+video+music** | text+image+video+audio |
+| Multimodal training | add-on (2024) | native (rebuilt) | **native (unified tokenization)** | native |
+| In production since | 2025-10 | 2026-06-01 | **2026-02-12** | 2026-05-20 |
+| Computer Use | yes (separate) | OSWorld 70% | n/a | yes (integrated 2026-06) |
+| Vision Evals (Roboflow) | n/a | n/a | n/a | #1 of 21, 87.1% |
+| Open weights | no | yes | **yes (MIT, weights on HF)** | no |
+| Speed | standard | 1.35s first token, 50 tps | **50 tps (std) / 100 tps (Lightning)** | 4× faster than frontier |
 
-**MiniMax M3 wins on price-per-quality for our use case** (form-filling
-browser automation that sometimes needs to read a screenshot when DOM
-selectors fail). Specific reasons:
+**For our use case, M2.5 is the right pick.** Specific reasons:
 
-1. **5× cheaper than Claude** ($0.60 vs $3.00 in) with essentially the
-   same SWE-bench accuracy.
-2. **Natively multimodal** from pretraining (not an add-on like Claude's
-   vision), which is why it scores 78.1 on MMMU Pro vs Claude's 67.8.
-3. **Tested for our exact use case** — the andlukyane.com case study
-   ([testing-minimax-m3](https://andlukyane.com/blog/minimax-m3)) describes
-   the author using M3 to debug two UI bugs from screenshots, finding a
-   CSS collision that "no amount of text description" would have surfaced.
-   That's precisely what we need when LinkedIn's DOM churns and the
-   cascade can't find a selector.
-4. **MSA architecture** = 9× prefill / 15× decode speedup vs M2 at 1M
-   context, so a screenshot-heavy session stays fast.
-5. **OSWorld 70%** for Computer Use (if we ever migrate from Patchright
-   to a Computer Use API).
-6. **BrowseComp 83.5** — beats Claude Opus 4.7 at browsing tasks. Useful
-   for the new internal ATS sources that may need web research.
+1. **Same price as M3 in our range.** We never push above 50K input tokens
+   (a form screenshot is ~1K, a job description is ~5K, the user profile is
+   ~2K), so we never trigger M3's long-context tier ($0.60/$2.40 above
+   512K). At the same input size, M2.5 and M3 cost the same ($0.30/$1.20).
+2. **More stable in production.** M2.5 has been live since Feb 2026;
+   M3 launched June 2026. M2.5's open weights have been battle-tested.
+3. **Richer multimodal coverage.** M2.5 supports text+image+audio+video+music
+   from a single unified tokenization, while M3 only does text+image+video.
+   If we ever want to expand (e.g. voice cover letters via TTS), M2.5
+   already supports it.
+4. **10× cheaper than Claude** ($0.30 vs $3.00 in) with the same vision
+   quality for our screenshot-reading task.
+5. **MIT licensed, open weights on HuggingFace** — for privacy-sensitive
+   users, M2.5 can be self-hosted via vLLM or SGLang.
 
-#### What we lose by switching from Claude
+**What we lose vs M3:**
+- 1M context (M3) vs 197K (M2.5). Not relevant for form screenshots
+  (we never get near 197K).
+- M3's MSA 9× prefill / 15× decode speedup. Only matters at 1M context;
+  at <50K it's a wash.
+- M3's SWE-bench Pro 59% (M2.5 not measured on this benchmark).
+  Irrelevant for vision tasks.
 
-- Claude's edge on **multi-page PDF layout reasoning** and **UI screenshots
-  inside dense apps** (Computer Use training). For a form-filler that mostly
-  sees one page at a time, this edge is small.
-- Claude's refusal calibration is more conservative. For a job-application
-  agent this is actually a *feature we want to keep* (won't generate
-  anything inappropriate in cover letters), but the cascade KB is the
-  primary safety net anyway.
+**What we lose vs Claude:**
+- Claude's edge on multi-page PDF layout reasoning. Not relevant
+  (we don't process multi-page PDFs).
+- Claude's refusal calibration. Acceptable — the cascade KB is the
+  primary safety net.
 
 #### Tier 4b — Gemini 3.5 Flash (fallback)
 
-If MiniMax M3 is unavailable or returns a 4xx, the cascade auto-escalates
+If MiniMax M2.5 is unavailable or returns a 4xx, the cascade auto-escalates
 to **Gemini 3.5 Flash** via OpenRouter ($1.50 / $9.00 per 1M). Gemini
 3.5 Flash is the **#1 model on Roboflow Vision Evals (87.1%)** with
-built-in Computer Use support (added 2026-06-26). It's a strict
-upgrade over Claude on raw vision benchmarks at half the cost.
+built-in Computer Use support (added 2026-06-26).
 
-#### Tier 5 (optional, not enabled by default) — GLM-5V-Turbo
+#### Tier 5 (optional) — GLM-5V-Turbo
 
 For users who want **fully self-hosted vision** (no data leaves your
 infra), the cascade can be pointed at **GLM-5V-Turbo** via OpenRouter
@@ -147,7 +149,7 @@ already supports this swap.
 
 #### Cap on vision usage
 
-Even at MiniMax M3 pricing ($0.60/$2.40 per 1M), vision is 6× the cost
+Even at MiniMax M2.5 pricing ($0.30/$1.20 per 1M), vision is 3× the cost
 of tier 1. The cascade caps vision at **5 calls per session** to keep
 the budget bounded. After 5, it skips vision and the agent falls back
 to DOM-only reasoning.

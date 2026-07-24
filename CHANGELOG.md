@@ -6,13 +6,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [2.0.1] — 2026-07-24
 
-### Changed — vision tier 4
+### Changed — vision tier 4 (twice today)
 
-- **Replaced Claude Sonnet 4.6 with MiniMax M3** for the vision tier
+- **2026-07-24 morning**: Replaced Claude Sonnet 4.6 with MiniMax M3
   (5× cheaper, native multimodal from pretraining, 1M context,
-  OSWorld 70%). The fallback chain now is: MiniMax M3 → Gemini 3.5
-  Flash. Direct-Anthropic vision is kept as `_try_anthropic_vision_legacy`
-  for users who want to bypass OpenRouter's vision markup.
+  OSWorld 70%).
+- **2026-07-24 evening**: Switched MiniMax M3 → MiniMax M2.5. Same
+  price in our input range ($0.30/$1.20, M3 only costs more above
+  512K ctx which we never hit), but M2.5 is more stable in production
+  (since Feb 2026 vs M3's June 2026 launch) and supports
+  text+image+audio+video+music natively vs M3's text+image+video.
+  10× cheaper than Claude at the same quality. The fallback chain
+  now is: MiniMax M2.5 → Gemini 3.5 Flash → (legacy) Anthropic direct.
 
 ### Added
 

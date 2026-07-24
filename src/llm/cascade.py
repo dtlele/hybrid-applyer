@@ -4,13 +4,15 @@ Tier 0: Knowledge Base   (free, instant — only if pattern seen >= threshold)
 Tier 1: Haiku (Gemini 3 Flash)  — $0.10/$0.40 per 1M
 Tier 2: Smart (DeepSeek V3.2)   — $0.14/$0.28 per 1M
 Tier 3: Pro (Gemini 3.1 Pro)    — $0.20/$1.50 per 1M
-Tier 4: Vision primary  (MiniMax M3)  — $0.60/$2.40 per 1M  [when image]
+Tier 4: Vision primary  (MiniMax M2.5) — $0.30/$1.20 per 1M  [when image]
 Tier 4b: Vision fallback (Gemini 3.5 Flash) — $1.50/$9.00 per 1M
 
 Default: 99% of queries resolve at tier 0 or 1.
-Vision tier changed 2026-07-24: was Claude Sonnet 4.6 ($3/$15) → now
-MiniMax M3 ($0.60/$2.40). 5x cheaper, native multimodal from pretraining,
-OSWorld 70%, 1M context, well-tested for UI screenshot debugging.
+Vision tier history:
+  2026-07-24 morning: Claude Sonnet 4.6 ($3/$15) → MiniMax M3 ($0.60/$2.40)
+  2026-07-24 evening: MiniMax M3 → MiniMax M2.5 ($0.30/$1.20, same cost in
+                     our range but M2.5 is more stable in production since
+                     Feb 2026 and supports audio+music too).
 See docs/LLM_BENCHMARK.md for the full rationale.
 """
 
@@ -78,14 +80,16 @@ class LLMCascade:
     """Routes each query to the cheapest provider that can answer it."""
 
     # Approximate per-1M-token cost (input, output)
-    # Updated 2026-07-24: MiniMax M3 replaced Claude Sonnet 4.6 for vision tier
-    # (5x cheaper, native multimodal, OSWorld 70%, 1M ctx).
+    # Updated 2026-07-24: MiniMax M2.5 for vision tier (same $0.30/$1.20 as
+    # M3 in our range, native multimodal text+image+audio+video+music,
+    # more stable since Feb 2026). M3 ($0.60/$2.40) is more expensive in
+    # long-context tier (>512K) but irrelevant for our screenshots.
     COSTS: dict[Tier, tuple[float, float]] = {
         Tier.KB: (0.0, 0.0),
         Tier.HAIKU: (0.10, 0.40),
         Tier.SMART: (0.14, 0.28),
         Tier.PRO: (0.20, 1.50),
-        Tier.VISION: (0.60, 2.40),  # MiniMax M3 (was Claude Sonnet 4.6 at 3.0/15.0)
+        Tier.VISION: (0.30, 1.20),  # MiniMax M2.5
     }
 
     def __init__(self, settings: Settings | None = None, kb: KnowledgeBase | None = None) -> None:
@@ -221,12 +225,13 @@ class LLMCascade:
             log.warning("cascade.pro_failed")
 
         # Tier 4 — Vision (only if image provided)
-        # Primary: MiniMax M3 via OpenRouter (5x cheaper than Claude, native multimodal,
-        #         1M ctx, OSWorld 70%, well-tested for UI screenshot debugging).
+        # Primary: MiniMax M2.5 via OpenRouter ($0.30/$1.20, native multimodal
+        #         text+image+audio+video+music, 197K ctx, in production since Feb 2026).
+        #         Same cost as M3 in our range (<50K tokens), more stable.
         # Fallback: Gemini 3.5 Flash via OpenRouter (#1 Roboflow Vision Evals, 4x faster).
         if max_tier >= Tier.VISION and image_b64 and self._openai:
             for attempt in range(max_retries):
-                log.info("cascade.vision_tier4_minimax", attempt=attempt + 1)
+                log.info("cascade.vision_tier4_minimax_m25", attempt=attempt + 1)
                 result = await self._try_openrouter(
                     model=self.settings.vision_model,
                     prompt=prompt,
@@ -242,7 +247,7 @@ class LLMCascade:
                         tier=Tier.VISION.value,
                     )
                     return result
-                log.warning("cascade.vision_tier4_minimax_failed", attempt=attempt + 1)
+                log.warning("cascade.vision_tier4_minimax_m25_failed", attempt=attempt + 1)
 
             # Tier 4b — Vision fallback to Gemini 3.5 Flash
             if self.settings.vision_fallback_model:
