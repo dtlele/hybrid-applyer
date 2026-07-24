@@ -92,15 +92,17 @@ jobs:
           )"
 
           # Try to create the PR. Labels may not exist — that's OK.
+          # Use the slug we computed earlier as the title (works for both dispatch + push)
+          TITLE="auto: ${SLUG}"
           gh pr create \
             --base "${BASE}" \
             --head "${BRANCH}" \
-            --title "auto: ${{ inputs.slug }}" \
+            --title "${TITLE}" \
             --body "${BODY}" \
             --label "auto-branch" 2>/dev/null || \
           gh pr create \
             --base "${BASE}" \
             --head "${BRANCH}" \
-            --title "auto: ${{ inputs.slug }}" \
+            --title "${TITLE}" \
             --body "${BODY}" || \
           echo "ℹ️ PR could not be created automatically (may already exist or be empty)."
