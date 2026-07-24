@@ -22,7 +22,21 @@ class BrowserManager:
     def __init__(self, profile_name: str = "default") -> None:
         self.settings = get_settings()
         self.profile_name = profile_name
-        self.profile_dir = Path(f"./data/chrome_profiles/{profile_name}")
+
+        # Allow override via env var or settings: point the browser at an
+        # existing Chrome/Edge profile (e.g. your logged-in LinkedIn session).
+        # This avoids the DPAPI cookie-decryption problem when copying
+        # Network/Cookies from Chrome to a separate Patchright profile.
+        import os
+        override = (
+            os.environ.get("HYBRID_CHROME_USER_DATA_DIR", "").strip()
+            or getattr(self.settings, "chrome_user_data_dir", "")
+        )
+        if override:
+            self.profile_dir = Path(override)
+            log.info("browser.using_external_profile", profile=profile_name, dir=str(self.profile_dir))
+        else:
+            self.profile_dir = Path(f"./data/chrome_profiles/{profile_name}")
         self.profile_dir.mkdir(parents=True, exist_ok=True)
 
         self._playwright = None
@@ -61,6 +75,22 @@ class BrowserManager:
             }
             if self.settings.user_agent:
                 launch_kwargs["user_agent"] = self.settings.user_agent
+
+            # Allow pointing at an existing Chrome installation. Critical for
+            # reusing a logged-in LinkedIn session, because the Chromium
+            # download that ships with Patchright can't decrypt Chrome's
+            # DPAPI-encrypted cookies. Using chrome.exe directly shares the
+            # keychain. You can also force this via env CHROME_EXECUTABLE_PATH.
+            import os
+            chrome_exe = (
+                os.environ.get("CHROME_EXECUTABLE_PATH", "").strip()
+                or getattr(self.settings, "chrome_executable_path", "").strip()
+            )
+            if chrome_exe and Path(chrome_exe).exists():
+                launch_kwargs["executable_path"] = chrome_exe
+                log.info(f"browser.using_chrome_executable path={chrome_exe}")
+            elif chrome_exe:
+                log.info(f"browser.chrome_executable_not_found path={chrome_exe}")
 
             self._context = await self._playwright.chromium.launch_persistent_context(**launch_kwargs)
 

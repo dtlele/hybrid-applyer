@@ -106,9 +106,9 @@ def import_chrome_session(profile: str) -> int:
         try:
             shutil.copy2(src, dst)
             copied += 1
-            print(f"  ✅ copied {src.relative_to(CHROME_BASE)} -> {dst.relative_to(Path.cwd())}")
+            print(f"  [OK] copied {fname} ({src.stat().st_size}B)")
         except (PermissionError, OSError) as exc:
-            print(f"  ⚠️  could not copy {fname}: {exc}")
+            print(f"  [WARN] could not copy {fname}: {exc}")
     return copied
 
 

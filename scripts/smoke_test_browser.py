@@ -3,8 +3,9 @@
 and report whether the session is recognized as logged-in.
 
 Run:  python scripts/smoke_test_browser.py [--headless]
+      python scripts/smoke_test_browser.py --chrome-profile <path> --chrome-exe <path>
 
-Does NOT use the LLM cascade — only the BrowserManager.
+Does NOT use the LLM cascade -- only the BrowserManager.
 This is the right thing to run BEFORE configuring API keys, just to
 verify the browser + LinkedIn login work end-to-end.
 """
@@ -45,18 +46,52 @@ async def is_linkedin_logged_in(page) -> tuple[bool, str]:
         try:
             elem = await page.query_selector(sel)
             if elem:
-                return True, f"global nav found ({sel}) — title: {title!r}"
+                return True, f"global nav found ({sel}) -- title: {title!r}"
         except Exception:
             continue
 
     # Check the body text for "Sign in" button (logged-out state)
-    body_text = await page.evaluate("() => document.body.innerText || ''")
+    try:
+        body_text = await page.evaluate("() => document.body.innerText || ''")
+    except Exception:
+        body_text = ""
     if "Sign in" in body_text and "Join now" in body_text:
-        return False, "page shows Sign in + Join now — not logged in"
-    if "Welcome back" in body_text or "Feed" in title:
-        return True, f"welcome/feed detected — title: {title!r}"
+        return False, "page shows Sign in + Join now -- not logged in"
+    if "Welcome back" in body_text or "Feed" in title or "Bacheca" in body_text:
+        return True, f"welcome/feed detected -- title: {title!r}"
 
-    return False, f"ambiguous — title: {title!r}, url: {url}"
+    return False, f"ambiguous -- title: {title!r}, url: {url}"
+
+
+async def wait_for_login(bm, max_seconds: int = 120) -> tuple[bool, str]:
+    """Poll every 5s for up to max_seconds. Returns (logged_in, evidence)."""
+    print()
+    print("Login manually in the browser window that just opened.")
+    print("LinkedIn may have detected automation on the first request --")
+    print("that's normal. Once you log in, the cookies will be saved to")
+    print("your Chrome profile and the next run will be logged in automatically.")
+    print()
+    print(f"Polling every 5s for up to {max_seconds}s...")
+    print()
+
+    for i in range(0, max_seconds, 5):
+        await asyncio.sleep(5)
+        elapsed = i + 5
+        try:
+            await bm.page.goto(
+                "https://www.linkedin.com/feed/",
+                wait_until="domcontentloaded",
+                timeout=15_000,
+            )
+            await bm.random_delay(1, 2)
+            logged_in, evidence = await is_linkedin_logged_in(bm.page)
+            status = "OK" if logged_in else "..."
+            print(f"  [{elapsed:3d}s] {status} {evidence[:80]}")
+            if logged_in:
+                return True, evidence
+        except Exception as exc:
+            print(f"  [{elapsed:3d}s] nav error: {str(exc)[:80]}")
+    return False, f"timed out after {max_seconds}s"
 
 
 async def main() -> int:
@@ -67,7 +102,37 @@ async def main() -> int:
         default="default",
         help="hybrid-applyer profile name (default: 'default')",
     )
+    parser.add_argument(
+        "--chrome-profile",
+        default=None,
+        help="Path to existing Chrome user_data_dir (skips the import step). "
+             "Default: uses the env var HYBRID_CHROME_USER_DATA_DIR if set, "
+             "else the local data/chrome_profiles/<profile>/",
+    )
+    parser.add_argument(
+        "--chrome-exe",
+        default=r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        help="Path to chrome.exe. Default: Google Chrome on Windows. "
+             "Set to '' to force the bundled Chromium.",
+    )
+    parser.add_argument(
+        "--wait-seconds",
+        type=int,
+        default=120,
+        help="If LinkedIn is not logged in, poll for this many seconds "
+             "for the user to log in manually. 0 = no waiting.",
+    )
     args = parser.parse_args()
+
+    # Apply env overrides BEFORE importing settings
+    import os
+    if args.chrome_profile:
+        os.environ["HYBRID_CHROME_USER_DATA_DIR"] = args.chrome_profile
+    if args.chrome_exe:
+        os.environ["CHROME_EXECUTABLE_PATH"] = args.chrome_exe
+    if args.chrome_profile or args.chrome_exe:
+        from src.core.config import get_settings
+        get_settings.cache_clear()
 
     # Force headless on/off for this test
     s = get_settings()
@@ -81,11 +146,18 @@ async def main() -> int:
 
         log.info("smoke.navigate", url="https://www.linkedin.com/feed/")
         try:
-            await bm.page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=20_000)
+            await bm.page.goto(
+                "https://www.linkedin.com/feed/",
+                wait_until="domcontentloaded",
+                timeout=20_000,
+            )
         except Exception as exc:
-            log.warning("smoke.nav_failed", error=str(exc))
-            # Try the homepage instead
-            await bm.page.goto("https://www.linkedin.com/", wait_until="domcontentloaded", timeout=20_000)
+            log.info("smoke.nav_failed", error=str(exc))
+            await bm.page.goto(
+                "https://www.linkedin.com/",
+                wait_until="domcontentloaded",
+                timeout=20_000,
+            )
 
         await bm.random_delay(2, 4)
         logged_in, evidence = await is_linkedin_logged_in(bm.page)
@@ -93,33 +165,31 @@ async def main() -> int:
         print()
         print("=" * 60)
         if logged_in:
-            print("✅ LinkedIn LOGGED IN")
+            print("LinkedIn LOGGED IN")
         else:
-            print("❌ LinkedIn NOT logged in")
+            print("LinkedIn NOT logged in (initial check)")
         print(f"   Evidence: {evidence}")
         print(f"   URL:      {bm.page.url}")
         print(f"   Title:    {await bm.page.title()!r}")
         print("=" * 60)
         print()
 
-        if not logged_in and not args.headless:
-            print("💡 The browser is left open. Log in manually, then re-run")
-            print("   this script — the session will be saved to data/chrome_profiles/")
-            print("   and the next run will be logged in automatically.")
+        if not logged_in and not args.headless and args.wait_seconds > 0:
+            logged_in, evidence = await wait_for_login(bm, args.wait_seconds)
             print()
-            print("Press Ctrl+C in this terminal to close the browser when done.")
-            try:
-                # Block forever so user can interact
-                await asyncio.Event().wait()
-            except asyncio.CancelledError:
-                pass
+            print("=" * 60)
+            if logged_in:
+                print("LinkedIn now LOGGED IN")
+            else:
+                print("Still NOT logged in -- try again with --wait-seconds 300")
+            print(f"   Final URL:   {bm.page.url}")
+            print(f"   Final title: {await bm.page.title()!r}")
+            print("=" * 60)
 
         return 0 if logged_in else 2
 
     finally:
-        if logged_in_local := (args.headless or "auto"):
-            # Only close automatically if we got a definitive answer
-            await bm.close()
+        await bm.close()
 
 
 if __name__ == "__main__":

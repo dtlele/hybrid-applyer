@@ -66,6 +66,15 @@ class Settings(BaseSettings):
     min_delay_sec: float = 2.0
     max_delay_sec: float = 6.0
     daily_quota: int = 40
+    # Override: use an existing Chrome profile as the browser data dir.
+    # Useful for reusing a logged-in LinkedIn session. Empty = use our own
+    # ./data/chrome_profiles/<profile_name>/. Can also be set via the
+    # HYBRID_CHROME_USER_DATA_DIR environment variable.
+    chrome_user_data_dir: str = ""
+    # Path to a chrome.exe installation. Critical for reusing a logged-in
+    # LinkedIn session (the bundled Chromium can't decrypt Chrome's
+    # DPAPI cookies). Auto-detected on Windows. Set via env CHROME_EXECUTABLE_PATH.
+    chrome_executable_path: str = ""
 
     # Job search
     default_keywords: str = "QA Automation Python"

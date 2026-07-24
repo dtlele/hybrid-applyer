@@ -12,7 +12,7 @@ if (-not $PythonExe) {
     $PythonExe = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
 }
 $Target = $PythonExe
-$Arguments = "`"$RepoRoot\dashboard.py`""
+$Arguments = '"' + (Join-Path $RepoRoot 'dashboard.py') + '"'
 $WorkingDir = $RepoRoot
 
 $WshShell = New-Object -ComObject WScript.Shell
@@ -21,9 +21,9 @@ $Shortcut.TargetPath = $Target
 $Shortcut.Arguments = $Arguments
 $Shortcut.WorkingDirectory = $WorkingDir
 $Shortcut.WindowStyle = 1
-$Shortcut.IconLocation = "shell32.dll,12"  # generic app icon
-$Shortcut.Description = "Hybrid Applyer — Dashboard"
+$Shortcut.IconLocation = 'shell32.dll,12'
+$Shortcut.Description = 'Hybrid Applyer Dashboard'
 $Shortcut.Save()
 
-Write-Host "✅ Collegamento creato: $ShortcutPath" -ForegroundColor Green
+Write-Host "OK Collegamento creato: $ShortcutPath" -ForegroundColor Green
 Write-Host "   Doppio click per aprire la dashboard." -ForegroundColor Cyan

@@ -42,7 +42,9 @@ def configure_logging(level: str | None = None, quiet: bool = False) -> None:
             structlog.processors.StackInfoRenderer(),
             structlog.processors.format_exc_info,
             structlog.processors.UnicodeDecoder(),
-            structlog.dev.set_exc_info,
+            structlog.processors.KeyValueRenderer(
+                key_order=["event", "ts", "level"], drop_missing=True
+            ),
         ],
         wrapper_class=structlog.make_filtering_bound_logger(
             getattr(logging, log_level.upper(), logging.INFO)
