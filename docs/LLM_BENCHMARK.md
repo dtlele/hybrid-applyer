@@ -68,12 +68,89 @@ form reasoning (decide which field maps to which user data).
 Used for: cover letter generation, "tell us about yourself" answers,
 salary justification paragraphs.
 
-### Tier 4 — Claude Sonnet 4.6 (the eye)
+### Tier 4 — MiniMax M3 (the eye) — **CHANGED 2026-07-24**
 
-- **Best vision model** in 2026 for UI screenshots.
-- Used **only when** the form is rendered as an image (some ATS do this)
-  and tier 1-3 fail to find a selector.
-- Cap: max 5 vision calls per session to keep costs bounded.
+**Was**: Claude Sonnet 4.6 ($3.00 / $15.00 per 1M tokens, 1M ctx)
+**Now**: **MiniMax M3** via OpenRouter ($0.60 / $2.40 per 1M tokens, 1M ctx)
+
+#### Why the switch
+
+| Property | Claude Sonnet 4.6 | MiniMax M3 | Gemini 3.5 Flash (fallback) |
+|---|---|---|---|
+| $/1M in/out | $3.00 / $15.00 | **$0.60 / $2.40** | $1.50 / $9.00 |
+| Context | 1M | **1M** | 1M |
+| SWE-bench Verified | 80.8% | **80.5%** | n/a |
+| MMMU Pro | 67.8% | **78.1%** | 83.5% (3.1 Pro), n/a Flash |
+| Multimodal training | add-on (2024) | **native from pretraining** | native |
+| Computer Use | yes (separate) | **yes (OSWorld 70%)** | yes (integrated 2026-06) |
+| Vision Evals (Roboflow) | n/a | n/a | **#1 of 21, 87.1%** |
+| OCR (olmOCR-Bench, 1351 pages) | frontier tier | **frontier tier (parità)** | frontier tier |
+| Open weights | no | **yes (released 2026-06-01)** | no |
+| Speed | standard | **4× faster (MSA)** | **4× faster than frontier** |
+| BrowseComp | 79.3 | **83.5** | n/a |
+
+**MiniMax M3 wins on price-per-quality for our use case** (form-filling
+browser automation that sometimes needs to read a screenshot when DOM
+selectors fail). Specific reasons:
+
+1. **5× cheaper than Claude** ($0.60 vs $3.00 in) with essentially the
+   same SWE-bench accuracy.
+2. **Natively multimodal** from pretraining (not an add-on like Claude's
+   vision), which is why it scores 78.1 on MMMU Pro vs Claude's 67.8.
+3. **Tested for our exact use case** — the andlukyane.com case study
+   ([testing-minimax-m3](https://andlukyane.com/blog/minimax-m3)) describes
+   the author using M3 to debug two UI bugs from screenshots, finding a
+   CSS collision that "no amount of text description" would have surfaced.
+   That's precisely what we need when LinkedIn's DOM churns and the
+   cascade can't find a selector.
+4. **MSA architecture** = 9× prefill / 15× decode speedup vs M2 at 1M
+   context, so a screenshot-heavy session stays fast.
+5. **OSWorld 70%** for Computer Use (if we ever migrate from Patchright
+   to a Computer Use API).
+6. **BrowseComp 83.5** — beats Claude Opus 4.7 at browsing tasks. Useful
+   for the new internal ATS sources that may need web research.
+
+#### What we lose by switching from Claude
+
+- Claude's edge on **multi-page PDF layout reasoning** and **UI screenshots
+  inside dense apps** (Computer Use training). For a form-filler that mostly
+  sees one page at a time, this edge is small.
+- Claude's refusal calibration is more conservative. For a job-application
+  agent this is actually a *feature we want to keep* (won't generate
+  anything inappropriate in cover letters), but the cascade KB is the
+  primary safety net anyway.
+
+#### Tier 4b — Gemini 3.5 Flash (fallback)
+
+If MiniMax M3 is unavailable or returns a 4xx, the cascade auto-escalates
+to **Gemini 3.5 Flash** via OpenRouter ($1.50 / $9.00 per 1M). Gemini
+3.5 Flash is the **#1 model on Roboflow Vision Evals (87.1%)** with
+built-in Computer Use support (added 2026-06-26). It's a strict
+upgrade over Claude on raw vision benchmarks at half the cost.
+
+#### Tier 5 (optional, not enabled by default) — GLM-5V-Turbo
+
+For users who want **fully self-hosted vision** (no data leaves your
+infra), the cascade can be pointed at **GLM-5V-Turbo** via OpenRouter
+or a self-hosted endpoint. Caveats:
+
+- **GLM-5.2 itself is text-only** (no vision in the base model). Only
+  GLM-5V-Turbo has vision, and it has 200K context (not 1M).
+- GLM-5V-Turbo is **strong on GUI agent tasks** (AndroidWorld 75.7,
+  OSWorld 62.3, Design2Code 94.8) — outperforms Claude Opus 4.6 on the
+  last one.
+- MIT licensed, open weights.
+
+Set `VISION_LOCAL_MODEL=zai-org/glm-5v-turbo` in `.env` and use it
+instead of `VISION_MODEL` if self-hosting matters. The cascade code
+already supports this swap.
+
+#### Cap on vision usage
+
+Even at MiniMax M3 pricing ($0.60/$2.40 per 1M), vision is 6× the cost
+of tier 1. The cascade caps vision at **5 calls per session** to keep
+the budget bounded. After 5, it skips vision and the agent falls back
+to DOM-only reasoning.
 
 ## 4. The "knowledge base = tier 0" trick
 

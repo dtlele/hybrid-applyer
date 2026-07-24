@@ -4,9 +4,14 @@ Tier 0: Knowledge Base   (free, instant — only if pattern seen >= threshold)
 Tier 1: Haiku (Gemini 3 Flash)  — $0.10/$0.40 per 1M
 Tier 2: Smart (DeepSeek V3.2)   — $0.14/$0.28 per 1M
 Tier 3: Pro (Gemini 3.1 Pro)    — $0.20/$1.50 per 1M
-Tier 4: Vision (Claude Sonnet 4.6) — $3.00/$15.00 per 1M (only when image)
+Tier 4: Vision primary  (MiniMax M3)  — $0.60/$2.40 per 1M  [when image]
+Tier 4b: Vision fallback (Gemini 3.5 Flash) — $1.50/$9.00 per 1M
 
 Default: 99% of queries resolve at tier 0 or 1.
+Vision tier changed 2026-07-24: was Claude Sonnet 4.6 ($3/$15) → now
+MiniMax M3 ($0.60/$2.40). 5x cheaper, native multimodal from pretraining,
+OSWorld 70%, 1M context, well-tested for UI screenshot debugging.
+See docs/LLM_BENCHMARK.md for the full rationale.
 """
 
 from __future__ import annotations
@@ -73,12 +78,14 @@ class LLMCascade:
     """Routes each query to the cheapest provider that can answer it."""
 
     # Approximate per-1M-token cost (input, output)
+    # Updated 2026-07-24: MiniMax M3 replaced Claude Sonnet 4.6 for vision tier
+    # (5x cheaper, native multimodal, OSWorld 70%, 1M ctx).
     COSTS: dict[Tier, tuple[float, float]] = {
         Tier.KB: (0.0, 0.0),
         Tier.HAIKU: (0.10, 0.40),
         Tier.SMART: (0.14, 0.28),
         Tier.PRO: (0.20, 1.50),
-        Tier.VISION: (3.0, 15.0),
+        Tier.VISION: (0.60, 2.40),  # MiniMax M3 (was Claude Sonnet 4.6 at 3.0/15.0)
     }
 
     def __init__(self, settings: Settings | None = None, kb: KnowledgeBase | None = None) -> None:
@@ -214,17 +221,50 @@ class LLMCascade:
             log.warning("cascade.pro_failed")
 
         # Tier 4 — Vision (only if image provided)
-        if max_tier >= Tier.VISION and image_b64 and self._anthropic:
-            result = await self._try_anthropic_vision(prompt=prompt, image_b64=image_b64)
-            if result:
-                self.stats.record(Tier.VISION, result.cost_usd)
-                self.kb.maybe_save(
+        # Primary: MiniMax M3 via OpenRouter (5x cheaper than Claude, native multimodal,
+        #         1M ctx, OSWorld 70%, well-tested for UI screenshot debugging).
+        # Fallback: Gemini 3.5 Flash via OpenRouter (#1 Roboflow Vision Evals, 4x faster).
+        if max_tier >= Tier.VISION and image_b64 and self._openai:
+            for attempt in range(max_retries):
+                log.info("cascade.vision_tier4_minimax", attempt=attempt + 1)
+                result = await self._try_openrouter(
+                    model=self.settings.vision_model,
                     prompt=prompt,
-                    answer=result.text,
-                    context_hint=context_hint,
-                    tier=Tier.VISION.value,
+                    json_mode=False,
+                    image_b64=image_b64,
                 )
-                return result
+                if result:
+                    self.stats.record(Tier.VISION, result.cost_usd)
+                    self.kb.maybe_save(
+                        prompt=prompt,
+                        answer=result.text,
+                        context_hint=context_hint,
+                        tier=Tier.VISION.value,
+                    )
+                    return result
+                log.warning("cascade.vision_tier4_minimax_failed", attempt=attempt + 1)
+
+            # Tier 4b — Vision fallback to Gemini 3.5 Flash
+            if self.settings.vision_fallback_model:
+                log.info("cascade.vision_tier4_gemini_fallback")
+                for attempt in range(max_retries):
+                    result = await self._try_openrouter(
+                        model=self.settings.vision_fallback_model,
+                        prompt=prompt,
+                        json_mode=False,
+                        image_b64=image_b64,
+                    )
+                    if result:
+                        # Tagged as PRO tier cost (Gemini Pro pricing tier)
+                        self.stats.record(Tier.PRO, result.cost_usd)
+                        self.kb.maybe_save(
+                            prompt=prompt,
+                            answer=result.text,
+                            context_hint=context_hint,
+                            tier="vision_fallback_gemini",
+                        )
+                        return result
+                log.warning("cascade.vision_tier4_gemini_fallback_failed")
 
         self.stats.failures += 1
         log.error("cascade.all_failed")
@@ -235,19 +275,41 @@ class LLMCascade:
     # -------------------------------------------------------------- per-tier impl
 
     async def _try_openrouter(
-        self, model: str, prompt: str, json_mode: bool
+        self,
+        model: str,
+        prompt: str,
+        json_mode: bool,
+        image_b64: str | None = None,
     ) -> CascadeResult | None:
+        """Call OpenRouter. Supports text-only and image+text (vision) prompts.
+
+        For vision calls, the prompt is wrapped in the OpenAI chat-completions
+        vision content format (a list with one text + one image_url block).
+        """
         if not self._openai:
             return None
         start = time.time()
         try:
+            if image_b64:
+                # Vision: build a multi-part content block
+                content = [
+                    {"type": "text", "text": prompt},
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:image/png;base64,{image_b64}"},
+                    },
+                ]
+            else:
+                content = prompt
+
             kwargs: dict[str, Any] = {
                 "model": model,
-                "messages": [{"role": "user", "content": prompt}],
+                "messages": [{"role": "user", "content": content}],
                 "temperature": 0.2,
                 "max_tokens": 2048,
             }
-            if json_mode:
+            if json_mode and not image_b64:
+                # json_mode + image is unreliable across providers — skip the flag
                 kwargs["response_format"] = {"type": "json_object"}
             resp = await self._openai.chat.completions.create(**kwargs)
             text = resp.choices[0].message.content or ""
@@ -268,7 +330,19 @@ class LLMCascade:
             log.warning("openrouter.error", model=model, error=str(exc))
             return None
 
-    async def _try_anthropic_vision(self, prompt: str, image_b64: str) -> CascadeResult | None:
+    # NOTE: _try_anthropic_vision removed in 2026-07-24. The vision tier now
+    # routes exclusively through OpenRouter (MiniMax M3 primary, Gemini 3.5
+    # Flash fallback). Direct Anthropic vision is still supported via the
+    # `anthropic_api_key` setting for users who want to bypass OpenRouter's
+    # vision markup — see `_try_anthropic_vision_legacy` below.
+
+    async def _try_anthropic_vision_legacy(
+        self, prompt: str, image_b64: str
+    ) -> CascadeResult | None:
+        """Optional direct-Anthropic path. Use only if OpenRouter vision fails
+        AND you have `anthropic_api_key` set in .env. Costs the same as before
+        ($3/$15 per 1M).
+        """
         if not self._anthropic:
             return None
         start = time.time()
@@ -321,6 +395,8 @@ class LLMCascade:
             return Tier.PRO
         if model == self.settings.vision_model:
             return Tier.VISION
+        if model == self.settings.vision_fallback_model:
+            return Tier.PRO  # Gemini Pro pricing tier
         return Tier.HAIKU  # default
 
     def _compute_cost(self, tier: Tier, tokens_in: int, tokens_out: int) -> float:

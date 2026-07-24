@@ -40,7 +40,11 @@ class Settings(BaseSettings):
     haiku_model: str = "google/gemini-3-flash"
     smart_model: str = "deepseek/deepseek-v3.2"
     pro_model: str = "google/gemini-3.1-pro-preview"
-    vision_model: str = "anthropic/claude-sonnet-4.6"
+    # Tier 4: MiniMax M3 (5x cheaper than Claude, native multimodal, 1M ctx, OSWorld 70%)
+    vision_model: str = "MiniMaxAI/MiniMax-M3"
+    vision_fallback_model: str = "google/gemini-3.5-flash"
+    # Optional: GLM-5V-Turbo for self-hosted vision (open weights, 200K ctx, MIT)
+    vision_local_model: str = "zai-org/glm-5v-turbo"
 
     # LLM — direct provider keys (optional)
     groq_api_key: str = ""

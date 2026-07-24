@@ -20,18 +20,40 @@ llm:
       name: "haiku"
       model: "google/gemini-3-flash"
       when: "first-pass decision + field analysis"
+      cost_per_1m_in: 0.10
+      cost_per_1m_out: 0.40
     - tier: 2
       name: "smart"
       model: "deepseek/deepseek-v3.2"
       when: "complex multi-step reasoning"
+      cost_per_1m_in: 0.14
+      cost_per_1m_out: 0.28
     - tier: 3
       name: "pro"
       model: "google/gemini-3.1-pro-preview"
       when: "open-ended text generation"
+      cost_per_1m_in: 0.20
+      cost_per_1m_out: 1.50
     - tier: 4
       name: "vision"
-      model: "anthropic/claude-sonnet-4.6"
-      when: "image fallback only"
+      model: "MiniMaxAI/MiniMax-M3"
+      when: "image fallback (screenshot when DOM fails)"
+      cost_per_1m_in: 0.60
+      cost_per_1m_out: 2.40
+      max_calls_per_session: 5
+    - tier: "4b"
+      name: "vision_fallback"
+      model: "google/gemini-3.5-flash"
+      when: "if MiniMax M3 unavailable"
+      cost_per_1m_in: 1.50
+      cost_per_1m_out: 9.00
+    - tier: "5 (optional)"
+      name: "vision_local"
+      model: "zai-org/glm-5v-turbo"
+      when: "self-hosted vision (open weights, 200K ctx, MIT)"
+      cost_per_1m_in: 1.40
+      cost_per_1m_out: 4.40
+      note: "GLM-5.2 itself is text-only. Only GLM-5V-Turbo has vision."
 
 knowledge:
   db_path: "./data/knowledge.sqlite"
